@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Racing Desk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <div class="brand">
+            <h1>The Racing Desk</h1>
+            <span>YOUR HORSE RACING RESEARCH DESK</span>
+        </div>
+
+        <div class="header-right">
+            <span class="status">● DESK ONLINE</span>
+            <span class="signed-in-as" id="signed-in-as"></span>
+            <button type="button" class="logout-button" data-open="settings-view">SETTINGS</button>
+            <button type="button" class="logout-button" id="logout-button">SIGN OUT</button>
+        </div>
+    </header>
+
+    <main class="desk-container">
+
+        <div class="desk-heading">
+            <div>
+                <h2 id="desk-greeting">Good day. Welcome to your desk.</h2>
+                <p>Your racing research, all in one place.</p>
+            </div>
+            <span class="desk-date">RACING RESEARCH</span>
+        </div>
+
+        <section class="papers">
+
+            <!-- data-open="races-view" opens the panel with that id, on this same page -->
+            <button type="button" class="paper race-paper" data-open="races-view">
+                <span class="paper-label">RACE DAY</span>
+                <h3>Today's Races</h3>
+                <p>Your upcoming race cards and race information.</p>
+                <span class="paper-action">OPEN RACE CARD →</span>
+            </button>
+
+            <button type="button" class="paper horse-paper" data-open="horses-view">
+                <span class="paper-label">HORSE DOSSIER</span>
+                <h3>Horse Profiles</h3>
+                <p>Explore horses, pedigrees, form and connections.</p>
+                <span class="paper-action">VIEW HORSES →</span>
+            </button>
+
+            <button type="button" class="paper odds-paper" data-open="odds-view">
+                <span class="paper-label">MARKET NOTES</span>
+                <h3>Odds & Favourites</h3>
+                <p>Examine the market, favourites and changing odds.</p>
+                <span class="paper-action">VIEW ODDS →</span>
+            </button>
+
+            <button type="button" class="paper notebook-paper" data-open="notebook-view">
+                <span class="paper-label">PERSONAL NOTES</span>
+                <h3>My Notebook</h3>
+                <p>Your saved research, observations and selections.</p>
+                <span class="paper-action">OPEN NOTEBOOK →</span>
+            </button>
+
+        </section>
+
+        <button type="button" class="ami-shortcut" data-open="ami-view">
+            <img src="images/ami.png" alt="Ami" class="ami-avatar">
+            <div>
+                <strong>Ami</strong>
+                <p>Your racing research assistant</p>
+            </div>
+            <span>ASK AMI →</span>
+        </button>
+
+    </main>
+
+    <!-- ============ TODAY'S RACES (opens on top of the desk) ============ -->
+    <div class="panel-backdrop" id="races-view" hidden>
+        <section class="panel race-panel" role="dialog" aria-label="Today's Races">
+
+            <div class="panel-header">
+                <div>
+                    <span class="paper-label">RACE DAY</span>
+                    <h2>Today's Races</h2>
+                    <p>Explore racecards, runners and race conditions.</p>
+                </div>
+                <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
+            </div>
+
+            <section class="racecourse-selector">
+                <h3>Select Racecourse</h3>
+                <select id="racecourse" class="track-select"></select>
+            </section>
+
+            <div class="demo-notice source-notice">LOADING RACECARD…</div>
+
+            <!-- script.js fills this in from /api/racecard -->
+            <section class="race-list" id="race-list"></section>
+
+        </section>
+    </div>
+
+    <!-- ============ HORSE PROFILES ============ -->
+    <div class="panel-backdrop" id="horses-view" hidden>
+        <section class="panel" role="dialog" aria-label="Horse Profiles">
+
+            <div class="panel-header">
+                <div>
+                    <span class="paper-label">HORSE DOSSIER</span>
+                    <h2>Horse Profiles</h2>
+                    <p id="horses-subtitle">Pedigree, form and connections.</p>
+                </div>
+                <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
+            </div>
+
+            <label class="track-bar">
+                <span>RACECOURSE</span>
+                <select class="track-select" aria-label="Racecourse"></select>
+            </label>
+
+            <div class="demo-notice source-notice"></div>
+            <div class="race-tabs"></div>
+
+            <!-- script.js fills this in from /api/racecard -->
+            <section class="horse-list" id="horse-list"></section>
+
+        </section>
+    </div>
+
+    <!-- ============ ODDS & FAVOURITES ============ -->
+    <div class="panel-backdrop" id="odds-view" hidden>
+        <section class="panel" role="dialog" aria-label="Odds and Favourites">
+
+            <div class="panel-header">
+                <div>
+                    <span class="paper-label">MARKET NOTES</span>
+                    <h2>Odds &amp; Favourites</h2>
+                    <p id="odds-subtitle">How the market sees each runner.</p>
+                </div>
+                <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
+            </div>
+
+            <label class="track-bar">
+                <span>RACECOURSE</span>
+                <select class="track-select" aria-label="Racecourse"></select>
+            </label>
+
+            <div class="demo-notice source-notice"></div>
+            <div class="race-tabs"></div>
+
+            <table class="odds-table" id="odds-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Horse</th>
+                        <th>Morning line</th>
+                        <th id="live-odds-header">Live odds</th>
+                        <th>Implied chance</th>
+                        <th>$2 win pays</th>
+                        <th class="finish-col">Finish</th>
+                    </tr>
+                </thead>
+                <!-- script.js fills this in from /api/racecard -->
+                <tbody id="odds-body"></tbody>
+            </table>
+
+            <p class="odds-footnote" id="odds-footnote"></p>
+
+            <section class="odds-converter">
+                <h3>Odds Converter</h3>
+                <p>Type odds the US way (like 5-2 or 8-5) to see what they mean.</p>
+                <div class="converter-row">
+                    <input type="text" id="odds-input" placeholder="e.g. 5-2" autocomplete="off">
+                    <span id="odds-result">—</span>
+                </div>
+            </section>
+
+        </section>
+    </div>
+
+    <!-- ============ MY NOTEBOOK ============ -->
+    <div class="panel-backdrop" id="notebook-view" hidden>
+        <section class="panel notebook-panel" role="dialog" aria-label="My Notebook">
+
+            <div class="panel-header">
+                <div>
+                    <span class="paper-label">PERSONAL NOTES</span>
+                    <h2>My Notebook</h2>
+                    <p>Jot down observations and selections. Notes are saved in this browser.</p>
+                </div>
+                <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
+            </div>
+
+            <form class="note-form" id="note-form">
+                <textarea id="note-input" rows="4" maxlength="2000"
+                          placeholder="e.g. Copper Lantern finished strongly last time. Watch for improvement over 6f."></textarea>
+                <button type="submit" class="race-button">SAVE NOTE</button>
+            </form>
+
+            <section class="note-list" id="note-list"></section>
+
+        </section>
+    </div>
+
+    <!-- ============ SETTINGS ============ -->
+    <div class="panel-backdrop" id="settings-view" hidden>
+        <section class="panel settings-panel" role="dialog" aria-label="Settings">
+
+            <div class="panel-header">
+                <div>
+                    <span class="paper-label">YOUR DESK</span>
+                    <h2>Settings</h2>
+                    <p>Saved for your account in this browser.</p>
+                </div>
+                <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Ami speaks her replies</h3>
+                    <p id="voice-setting-help">Ami reads each answer aloud using your browser's built-in voice.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="voice-setting">
+                    <span class="switch-track" aria-hidden="true"></span>
+                    <span class="visually-hidden">Ami speaks her replies</span>
+                </label>
+            </div>
+
+            <button type="button" class="race-button secondary" id="voice-test">▶ HEAR AMI'S VOICE</button>
+
+        </section>
+    </div>
+
+    <!-- ============ ASK AMI (chat drawer) ============ -->
+    <div class="panel-backdrop" id="ami-view" hidden>
+        <section class="panel ami-panel" role="dialog" aria-label="Chat with Ami">
+
+            <div class="panel-header ami-header">
+                <img src="images/ami.png" alt="" class="ami-avatar">
+                <div>
+                    <h2>Ami</h2>
+                    <p>Your racing research assistant</p>
+                </div>
+                <!-- script.js shows this only if the browser can speak -->
+                <button type="button" class="ami-voice" id="ami-voice" aria-pressed="true"
+                        title="Ami reads her replies aloud" hidden>🔊 VOICE ON</button>
+                <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
+            </div>
+
+            <label class="track-bar ami-track-bar">
+                <span>AMI IS READING</span>
+                <select class="track-select" aria-label="Racecourse Ami is reading"></select>
+            </label>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-bubble ami">Good day! I'm Ami. Ask me about a horse, a race, racing terms or how odds work.</div>
+            </div>
+
+            <form class="chat-form" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Ask Ami a question…"
+                       autocomplete="off" maxlength="1000">
+                <button type="submit" id="chat-send">SEND</button>
+            </form>
+
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

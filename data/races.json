@@ -1,0 +1,321 @@
+{
+  "source": "demo",
+  "source_label": "Demonstration data: fictional horses, not real races or odds",
+  "tracks": {
+    "belmont": {
+      "name": "Belmont Park",
+      "races": [
+        {
+          "number": 1,
+          "name": "Maiden Special Weight",
+          "post_time": "1:10 PM ET",
+          "distance": "6 furlongs",
+          "surface": "Dirt",
+          "class": "Maiden",
+          "purse": "$80,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Copper Lantern",
+              "age": 3,
+              "sex": "Colt",
+              "colour": "Chestnut",
+              "sire": "Lantern Bay",
+              "dam": "Copper Kettle",
+              "trainer": "R. Hollis",
+              "jockey": "M. Duarte",
+              "form": "2-4-3",
+              "morning_line": "8-5",
+              "live_odds": null,
+              "note": "Ran on well late last time; may improve stepping up in trip.",
+              "finish": null
+            },
+            {
+              "program": 2,
+              "name": "Midnight Ledger",
+              "age": 3,
+              "sex": "Filly",
+              "colour": "Dark Bay",
+              "sire": "Ledger Line",
+              "dam": "Midnight Quill",
+              "trainer": "A. Fenwick",
+              "jockey": "J. Ortega",
+              "form": "3-2",
+              "morning_line": "2-1",
+              "live_odds": null,
+              "note": "Consistent and quick from the gate. Drawn well on the rail.",
+              "finish": null
+            },
+            {
+              "program": 3,
+              "name": "Silk Road Sally",
+              "age": 3,
+              "sex": "Filly",
+              "colour": "Grey",
+              "sire": "Caravan King",
+              "dam": "Silken Thread",
+              "trainer": "D. Marsh",
+              "jockey": "L. Carter",
+              "form": "5-6",
+              "morning_line": "4-1",
+              "live_odds": null,
+              "note": "Returns after a break; hasn't shown much yet.",
+              "finish": null
+            },
+            {
+              "program": 4,
+              "name": "Northern Quill",
+              "age": 3,
+              "sex": "Gelding",
+              "colour": "Bay",
+              "sire": "Northern Pen",
+              "dam": "Featherlight",
+              "trainer": "S. Okafor",
+              "jockey": "T. Brennan",
+              "form": "—",
+              "morning_line": "6-1",
+              "live_odds": null,
+              "note": "Debut runner. Pedigree suggests he'll want further than 6 furlongs.",
+              "finish": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Allowance Optional Claiming",
+          "post_time": "1:42 PM ET",
+          "distance": "1 1/16 miles",
+          "surface": "Turf",
+          "class": "Allowance",
+          "purse": "$105,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Harbor Signal",
+              "age": 4,
+              "sex": "Gelding",
+              "colour": "Bay",
+              "sire": "Signal Fire",
+              "dam": "Safe Harbor Lass",
+              "trainer": "C. Whitley",
+              "jockey": "R. Santos",
+              "form": "1-3-2",
+              "morning_line": "9-5",
+              "live_odds": null,
+              "note": "Turf specialist; likes a firm course.",
+              "finish": null
+            },
+            {
+              "program": 2,
+              "name": "Velvet Ironside",
+              "age": 5,
+              "sex": "Mare",
+              "colour": "Chestnut",
+              "sire": "Iron Duke",
+              "dam": "Velvet Rope",
+              "trainer": "P. Lindqvist",
+              "jockey": "A. Moreno",
+              "form": "4-1-5",
+              "morning_line": "5-2",
+              "live_odds": null,
+              "note": "Won at this level two starts back.",
+              "finish": null
+            },
+            {
+              "program": 3,
+              "name": "Quiet Thunder",
+              "age": 4,
+              "sex": "Colt",
+              "colour": "Dark Bay",
+              "sire": "Thunder Road",
+              "dam": "Hushabye",
+              "trainer": "M. Castellano",
+              "jockey": "D. Kim",
+              "form": "2-2-6",
+              "morning_line": "3-1",
+              "live_odds": null,
+              "note": "Keeps finishing second; blinkers added today.",
+              "finish": null
+            },
+            {
+              "program": 4,
+              "name": "Paper Moon Rising",
+              "age": 4,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Moonshot",
+              "dam": "Origami",
+              "trainer": "J. Abernathy",
+              "jockey": "S. Patel",
+              "form": "7-5",
+              "morning_line": "6-1",
+              "live_odds": null,
+              "note": "Dropping in class after two tough races.",
+              "finish": null
+            }
+          ]
+        }
+      ]
+    },
+    "santa-anita": {
+      "name": "Santa Anita",
+      "races": [
+        {
+          "number": 1,
+          "name": "Claiming $25,000",
+          "post_time": "3:30 PM PT",
+          "distance": "6 1/2 furlongs",
+          "surface": "Dirt",
+          "class": "Claiming",
+          "purse": "$32,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Desert Lark",
+              "age": 5,
+              "sex": "Gelding",
+              "colour": "Bay",
+              "sire": "Lark Ascending",
+              "dam": "Mojave Rose",
+              "trainer": "E. Navarro",
+              "jockey": "F. Reyes",
+              "form": "3-1-4",
+              "morning_line": "5-2",
+              "live_odds": null,
+              "note": "Sharp work last week; likes this distance.",
+              "finish": null
+            },
+            {
+              "program": 2,
+              "name": "Golden Hour",
+              "age": 4,
+              "sex": "Mare",
+              "colour": "Palomino",
+              "sire": "Sunset Strip",
+              "dam": "Amber Glow",
+              "trainer": "K. Yamada",
+              "jockey": "B. Hughes",
+              "form": "2-5-2",
+              "morning_line": "8-5",
+              "live_odds": null,
+              "note": "Steady earner at this level.",
+              "finish": null
+            },
+            {
+              "program": 3,
+              "name": "Canyon Echo",
+              "age": 6,
+              "sex": "Gelding",
+              "colour": "Chestnut",
+              "sire": "Echo Valley",
+              "dam": "Red Rock Girl",
+              "trainer": "T. Alvarez",
+              "jockey": "C. Ruiz",
+              "form": "6-4-3",
+              "morning_line": "4-1",
+              "live_odds": null,
+              "note": "Veteran sprinter; best when fresh.",
+              "finish": null
+            },
+            {
+              "program": 4,
+              "name": "Pacific Static",
+              "age": 3,
+              "sex": "Colt",
+              "colour": "Grey",
+              "sire": "Static Charge",
+              "dam": "Ocean Mist",
+              "trainer": "L. Brandt",
+              "jockey": "N. Ivanov",
+              "form": "4-4",
+              "morning_line": "9-2",
+              "live_odds": null,
+              "note": "Lightly raced; first time against older horses.",
+              "finish": null
+            }
+          ]
+        }
+      ]
+    },
+    "churchill-downs": {
+      "name": "Churchill Downs",
+      "races": [
+        {
+          "number": 1,
+          "name": "Maiden Claiming $40,000",
+          "post_time": "12:45 PM ET",
+          "distance": "1 mile",
+          "surface": "Dirt",
+          "class": "Maiden Claiming",
+          "purse": "$48,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Bluegrass Ballad",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Kentucky Song",
+              "dam": "Fiddle Tune",
+              "trainer": "W. Harlan",
+              "jockey": "J. Torres",
+              "form": "3-3",
+              "morning_line": "8-5",
+              "live_odds": null,
+              "note": "Placed in both starts; stretching out in distance.",
+              "finish": null
+            },
+            {
+              "program": 2,
+              "name": "Twin Spire Tilly",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Chestnut",
+              "sire": "Spire Point",
+              "dam": "Tilly's Way",
+              "trainer": "G. Moss",
+              "jockey": "M. Franco",
+              "form": "4",
+              "morning_line": "5-2",
+              "live_odds": null,
+              "note": "Improved a lot in her second work set.",
+              "finish": null
+            },
+            {
+              "program": 3,
+              "name": "Riverboat Gambit",
+              "age": 2,
+              "sex": "Gelding",
+              "colour": "Dark Bay",
+              "sire": "Gambler's Run",
+              "dam": "Ohio Belle",
+              "trainer": "R. Pruitt",
+              "jockey": "K. Adams",
+              "form": "6-5",
+              "morning_line": "5-1",
+              "live_odds": null,
+              "note": "Needs to improve, but drops in class.",
+              "finish": null
+            },
+            {
+              "program": 4,
+              "name": "Limestone Lane",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Grey",
+              "sire": "Limestone",
+              "dam": "Country Lane",
+              "trainer": "H. Okoye",
+              "jockey": "E. Diaz",
+              "form": "—",
+              "morning_line": "4-1",
+              "live_odds": null,
+              "note": "Debut; stable does well with first-time starters.",
+              "finish": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

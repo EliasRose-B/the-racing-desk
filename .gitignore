@@ -1,0 +1,10 @@
+# Secrets: API keys and the session secret
+.env
+
+# Local database: user accounts and password hashes
+data/racing_desk.db
+
+# Python
+.venv/
+__pycache__/
+*.pyc
