@@ -2,13 +2,14 @@
 racing_data.py - Where The Racing Desk gets its racecards and odds.
 
 Everything the frontend (and Ami) knows about races, horses and odds comes
-through get_racecard(). Right now it reads data/races.json, which you can
-fill with a real past race day (see data/README.md).
+through get_racecard(). It reads one file per race day from data/races/
+(named like 2026-05-02.json), and falls back to the demo data in
+data/races.json when that folder is empty (see data/README.md).
 
 To use a live data provider later, fill in fetch_from_provider() and add
 the provider's key to .env. Nothing else needs to change.
 
-Check races.json for mistakes at any time with:
+Check the race files for mistakes at any time with:
     python backend/racing_data.py
 """
 
@@ -19,7 +20,10 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_FILE = ROOT / "data" / "races.json"
+DATA_FILE = ROOT / "data" / "races.json"      # demo / fallback data, no date
+DAYS_DIR = ROOT / "data" / "races"            # one file per race day: 2026-05-02.json
+
+DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 # Keep provider results for a few minutes so we don't hit API limits
 CACHE_SECONDS = 300
@@ -30,12 +34,13 @@ _cache = {}
 # 1. LIVE PROVIDER (optional, for later)
 # ---------------------------------------------------------------
 
-def fetch_from_provider(track):
+def fetch_from_provider(track, date=None):
     """
-    Ask a live racing-data provider for today's card at `track`.
+    Ask a live racing-data provider for the card at `track` on `date`
+    (a "YYYY-MM-DD" string, or None for the latest day).
 
     Must return a dict in the SAME shape as one track in data/races.json.
-    Returns None when no provider is set up, so races.json is used.
+    Returns None when no provider is set up, so the race day files are used.
     """
     api_key = os.getenv("RACING_API_KEY")
 
@@ -47,17 +52,41 @@ def fetch_from_provider(track):
 
 
 # ---------------------------------------------------------------
-# 2. races.json
+# 2. RACE DAY FILES
 # ---------------------------------------------------------------
 
-def load_data():
-    with open(DATA_FILE, encoding="utf-8") as file:
+def list_days():
+    """Dates we have a file for, oldest first, like ["2026-05-01", "2026-05-02"]."""
+    if not DAYS_DIR.is_dir():
+        return []
+    return sorted(f.stem for f in DAYS_DIR.glob("*.json") if DATE_PATTERN.match(f.stem))
+
+
+def resolve_day(date):
+    """
+    Which day to use. A known date is used as is; anything else (missing,
+    unknown or badly formed) falls back to the latest day we have.
+    Returns None when there are no day files, meaning "use races.json".
+    """
+    days = list_days()
+    if not days:
+        return None
+    return date if date in days else days[-1]
+
+
+def day_file(date):
+    # Only dates from list_days() get here, so the path can't escape DAYS_DIR
+    return DAYS_DIR / f"{date}.json" if date else DATA_FILE
+
+
+def load_data(date=None):
+    with open(day_file(resolve_day(date)), encoding="utf-8") as file:
         return json.load(file)
 
 
-def list_tracks():
-    """Track ids and names, for the racecourse dropdown."""
-    tracks = load_data()["tracks"]
+def list_tracks(date=None):
+    """Track ids and names for that day, for the racecourse dropdown."""
+    tracks = load_data(date)["tracks"]
     return [{"id": track_id, "name": info["name"]} for track_id, info in tracks.items()]
 
 
@@ -65,29 +94,30 @@ def list_tracks():
 # 3. WHAT app.py CALLS
 # ---------------------------------------------------------------
 
-def get_racecard(track):
+def get_racecard(track, date=None):
     """
-    Return the card for a track, plus where the data came from.
-    Tries a live provider first, then falls back to races.json.
+    Return the card for a track on a day, plus where the data came from.
+    Tries a live provider first, then falls back to the race day files.
     """
     now = time.time()
+    date = resolve_day(date)
 
-    cached = _cache.get(track)
+    cached = _cache.get((track, date))
     if cached and now - cached["time"] < CACHE_SECONDS:
         return cached["card"]
 
     try:
-        live = fetch_from_provider(track)
+        live = fetch_from_provider(track, date)
     except Exception as error:
         print("RACING DATA ERROR:", repr(error))
         live = None
 
     if live:
-        card = {"source": "live", "source_label": "Live data", "track": track, **live}
-        _cache[track] = {"time": now, "card": card}
+        card = {"source": "live", "source_label": "Live data", "track": track, "date": date, **live}
+        _cache[(track, date)] = {"time": now, "card": card}
         return card
 
-    data = load_data()
+    data = load_data(date)
     info = data["tracks"].get(track)
 
     if info is None:
@@ -97,6 +127,7 @@ def get_racecard(track):
         "source": data.get("source", "demo"),
         "source_label": data.get("source_label", "Demonstration data"),
         "track": track,
+        "date": date,
         **info
     }
 
@@ -119,6 +150,7 @@ def racecard_for_ami(card, race_number=None):
 
     lines = [
         f"Track: {card['name']}",
+        f"Race date: {card.get('date') or 'not given (demo data)'}",
         f"Data source: {card.get('source_label', card.get('source', 'unknown'))}",
     ]
     if card.get("source") == "demo":
@@ -152,7 +184,7 @@ def racecard_for_ami(card, race_number=None):
 
 
 # ---------------------------------------------------------------
-# 5. CHECKING races.json FOR MISTAKES
+# 5. CHECKING THE RACE FILES FOR MISTAKES
 # ---------------------------------------------------------------
 
 ODDS_PATTERN = re.compile(r"^\d+(\.\d+)?(\s*[-/]\s*\d+(\.\d+)?)?$")   # 5-2, 5/2 or 3.40 (= 3.40-1)
@@ -163,20 +195,45 @@ RUNNER_KNOWN = RUNNER_REQUIRED + ["age", "sex", "colour", "sire", "dam", "traine
                                   "form", "live_odds", "finish", "scratched", "note"]
 
 
-def check_data(data=None):
+def check_all():
     """
-    Look for mistakes in races.json.
+    Check every race day file in data/races/ (or races.json when there are none).
+    Returns (errors, warnings), each message starting with the file's name.
+    """
+    days = list_days()
+    files = [day_file(d) for d in days] if days else [DATA_FILE]
+
+    errors, warnings = [], []
+    for path in files:
+        label = path.name if path == DATA_FILE else f"races/{path.name}"
+        file_errors, file_warnings = check_data(path=path)
+        errors += [f"{label}: {m}" for m in file_errors]
+        warnings += [f"{label}: {m}" for m in file_warnings]
+
+    # Files the calendar will skip because of their name
+    if DAYS_DIR.is_dir():
+        for f in DAYS_DIR.glob("*.json"):
+            if not DATE_PATTERN.match(f.stem):
+                warnings.append(f"races/{f.name}: ignored. Name race day files by date, like 2026-05-02.json.")
+
+    return errors, warnings
+
+
+def check_data(data=None, path=DATA_FILE):
+    """
+    Look for mistakes in one race file.
     Returns (errors, warnings). Errors will break a page; warnings might just look wrong.
     """
     errors, warnings = [], []
 
     if data is None:
         try:
-            data = load_data()
+            with open(path, encoding="utf-8") as file:
+                data = json.load(file)
         except FileNotFoundError:
-            return [f"Can't find {DATA_FILE}"], []
+            return [f"Can't find {path}"], []
         except json.JSONDecodeError as error:
-            return [f"races.json isn't valid JSON (line {error.lineno}, column {error.colno}): {error.msg}. "
+            return [f"isn't valid JSON (line {error.lineno}, column {error.colno}): {error.msg}. "
                     "Often a missing comma or an extra comma before } or ]."], []
 
     if data.get("source") not in ("demo", "historical", "live"):
@@ -186,7 +243,7 @@ def check_data(data=None):
 
     tracks = data.get("tracks")
     if not isinstance(tracks, dict) or not tracks:
-        return errors + ['races.json needs a "tracks" section with at least one track.'], warnings
+        return errors + ['needs a "tracks" section with at least one track.'], warnings
 
     for track_id, track in tracks.items():
         where_t = f"Track '{track_id}'"
@@ -248,13 +305,15 @@ def check_data(data=None):
 
 
 if __name__ == "__main__":
-    errors, warnings = check_data()
+    days = list_days()
+    print("Race days found: " + ", ".join(days) if days else "No files in data/races/ yet, so checking races.json")
+    errors, warnings = check_all()
     for e in errors:
         print("ERROR:  ", e)
     for w in warnings:
         print("WARNING:", w)
     if not errors and not warnings:
-        print("races.json looks good!")
+        print("Race data looks good!")
     elif not errors:
         print(f"\nNo errors. {len(warnings)} warning(s) to look at.")
     else:

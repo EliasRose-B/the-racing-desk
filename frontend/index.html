@@ -30,7 +30,9 @@
                 <h2 id="desk-greeting">Good day. Welcome to your desk.</h2>
                 <p>Your racing research, all in one place.</p>
             </div>
-            <span class="desk-date">RACING RESEARCH</span>
+            <span class="desk-date" id="desk-date">RACING RESEARCH</span>
+            <!-- every .date-button opens the same calendar; script.js shows them once race days exist -->
+            <button type="button" class="date-button" aria-haspopup="dialog" hidden>📅 <span class="date-label"></span></button>
         </div>
 
         <section class="papers">
@@ -91,8 +93,11 @@
             </div>
 
             <section class="racecourse-selector">
-                <h3>Select Racecourse</h3>
-                <select id="racecourse" class="track-select"></select>
+                <h3>Select Race Day &amp; Racecourse</h3>
+                <div class="selector-row">
+                    <button type="button" class="date-button" aria-haspopup="dialog" hidden>📅 <span class="date-label"></span></button>
+                    <select id="racecourse" class="track-select" aria-label="Racecourse"></select>
+                </div>
             </section>
 
             <div class="demo-notice source-notice">LOADING RACECARD…</div>
@@ -116,10 +121,11 @@
                 <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
             </div>
 
-            <label class="track-bar">
-                <span>RACECOURSE</span>
+            <div class="track-bar">
+                <span>RACE DAY</span>
+                <button type="button" class="date-button" aria-haspopup="dialog" hidden>📅 <span class="date-label"></span></button>
                 <select class="track-select" aria-label="Racecourse"></select>
-            </label>
+            </div>
 
             <div class="demo-notice source-notice"></div>
             <div class="race-tabs"></div>
@@ -143,10 +149,11 @@
                 <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
             </div>
 
-            <label class="track-bar">
-                <span>RACECOURSE</span>
+            <div class="track-bar">
+                <span>RACE DAY</span>
+                <button type="button" class="date-button" aria-haspopup="dialog" hidden>📅 <span class="date-label"></span></button>
                 <select class="track-select" aria-label="Racecourse"></select>
-            </label>
+            </div>
 
             <div class="demo-notice source-notice"></div>
             <div class="race-tabs"></div>
@@ -251,10 +258,11 @@
                 <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
             </div>
 
-            <label class="track-bar ami-track-bar">
+            <div class="track-bar ami-track-bar">
                 <span>AMI IS READING</span>
+                <button type="button" class="date-button" aria-haspopup="dialog" hidden>📅 <span class="date-label"></span></button>
                 <select class="track-select" aria-label="Racecourse Ami is reading"></select>
-            </label>
+            </div>
 
             <div class="chat-messages" id="chat-messages">
                 <div class="chat-bubble ami">Good day! I'm Ami. Ask me about a horse, a race, racing terms or how odds work.</div>
@@ -267,6 +275,17 @@
             </form>
 
         </section>
+    </div>
+
+    <!-- ============ CALENDAR (one, shared by every date button) ============ -->
+    <div class="calendar" id="calendar" role="dialog" aria-label="Choose a race day" hidden>
+        <div class="calendar-header">
+            <button type="button" class="calendar-nav" id="calendar-prev" aria-label="Previous month">‹</button>
+            <strong id="calendar-month"></strong>
+            <button type="button" class="calendar-nav" id="calendar-next" aria-label="Next month">›</button>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+        <p class="calendar-key"><span class="calendar-dot"></span> Race days with data</p>
     </div>
 
     <script src="script.js"></script>

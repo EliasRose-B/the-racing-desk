@@ -81,9 +81,11 @@ document.querySelectorAll(".panel-backdrop").forEach(function (backdrop) {
     });
 });
 
-// The Escape key closes it too
+// The Escape key closes it too (or just the calendar, if that's open)
 document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closePanels();
+    if (event.key !== "Escape") return;
+    if (calendarIsOpen()) closeCalendar();
+    else closePanels();
 });
 
 
@@ -129,6 +131,7 @@ chatForm.addEventListener("submit", async function (event) {
                 messages: conversation,
                 // tell the backend which racecard is open, so Ami can see it
                 track: currentCard ? currentCard.track : null,
+                date: currentCard ? currentCard.date : null,
                 race: currentCard ? currentCard.races[currentRace].number : null
             })
         });
@@ -350,7 +353,8 @@ function trackSelects() {
 async function loadTracks() {
     let tracks = [];
     try {
-        const response = await apiFetch("/api/tracks");
+        const url = "/api/tracks" + (currentDate ? "?date=" + encodeURIComponent(currentDate) : "");
+        const response = await apiFetch(url);
         const data = await response.json();
         tracks = data.tracks;
     } catch (error) {
@@ -369,11 +373,13 @@ async function loadTracks() {
             select.append(option);
         });
     });
+    return tracks;
 }
 
 async function loadRacecard(track) {
     try {
-        const response = await apiFetch("/api/racecard?track=" + encodeURIComponent(track));
+        const response = await apiFetch("/api/racecard?track=" + encodeURIComponent(track) +
+                                        (currentDate ? "&date=" + encodeURIComponent(currentDate) : ""));
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Couldn't load the racecard.");
 
@@ -400,7 +406,8 @@ function renderAll() {
 
 // Tell the user honestly whether this is real or demo data
 function renderSourceNotice() {
-    const text = currentCard.name.toUpperCase() + " — " + (currentCard.source_label || "").toUpperCase();
+    const day = currentCard.date ? " · " + formatDay(currentCard.date) : "";
+    const text = (currentCard.name + day + " — " + (currentCard.source_label || "")).toUpperCase();
     document.querySelectorAll(".source-notice").forEach(function (el) {
         el.textContent = text;
         el.classList.toggle("live", currentCard.source !== "demo");   // green for real data
@@ -413,6 +420,182 @@ trackSelects().forEach(function (select) {
         loadRacecard(event.target.value);
     });
 });
+
+
+/* ---------- 3b. RACE DAY CALENDAR ----------
+ * The backend lists the days we have data for (one file each in data/races/).
+ * Every .date-button opens the same little calendar; only race days can be picked.
+ * With no day files (just the demo races.json) the date buttons stay hidden.
+ */
+
+let raceDays = [];           // ["2026-05-01", "2026-05-02", ...]
+let currentDate = null;      // the day being shown, or null for undated demo data
+let calendarMonth = null;    // first day of the month the calendar shows
+
+const calendar = document.getElementById("calendar");
+
+// "2026-05-02" -> a Date at local midnight (new Date("2026-05-02") would be UTC)
+function parseDay(day) {
+    const parts = day.split("-").map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+
+function dayKey(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" +
+           String(date.getDate()).padStart(2, "0");
+}
+
+// "2026-05-02" -> "Sat, May 2, 2026"
+function formatDay(day) {
+    return parseDay(day).toLocaleDateString("en-US",
+        { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+}
+
+async function loadDays() {
+    try {
+        const response = await apiFetch("/api/days");
+        const data = await response.json();
+        raceDays = data.days;
+        currentDate = data.latest;
+    } catch (error) {
+        raceDays = [];
+        currentDate = null;
+    }
+
+    const hasDays = raceDays.length > 0;
+    document.querySelectorAll(".date-button").forEach(function (b) { b.hidden = !hasDays; });
+    document.getElementById("desk-date").hidden = hasDays;
+    showCurrentDate();
+}
+
+function showCurrentDate() {
+    document.querySelectorAll(".date-label").forEach(function (el) {
+        el.textContent = currentDate ? formatDay(currentDate) : "";
+    });
+}
+
+// Pick a day: reload that day's racecourses, keeping the same track if it raced that day
+async function selectDay(day) {
+    closeCalendar();
+    if (day === currentDate) return;
+
+    const previousTrack = currentCard ? currentCard.track : null;
+    currentDate = day;
+    showCurrentDate();
+
+    const tracks = await loadTracks();
+    if (tracks.length === 0) return;
+    const keep = tracks.some(function (t) { return t.id === previousTrack; });
+    loadRacecard(keep ? previousTrack : tracks[0].id);
+}
+
+function calendarIsOpen() {
+    return !calendar.hidden;
+}
+
+function closeCalendar() {
+    if (!calendarIsOpen()) return;
+    calendar.hidden = true;
+    if (calendar.opener) calendar.opener.focus();
+}
+
+function openCalendar(button) {
+    const day = parseDay(currentDate || raceDays[raceDays.length - 1]);
+    calendarMonth = new Date(day.getFullYear(), day.getMonth(), 1);
+    calendar.opener = button;
+    calendar.hidden = false;
+    renderCalendar();
+
+    // Sit just under the button, kept inside the window
+    const rect = button.getBoundingClientRect();
+    const width = calendar.offsetWidth;
+    const left = Math.min(Math.max(8, rect.left), window.innerWidth - width - 8);
+    const height = calendar.offsetHeight;
+    let top = rect.bottom + 6;                                  // below the button if it fits
+    if (top + height > window.innerHeight - 8) {
+        const above = rect.top - height - 6;
+        top = above >= 8 ? above                                // else above it
+                         : Math.max(8, window.innerHeight - height - 8);   // else as low as fits
+    }
+    calendar.style.left = left + "px";
+    calendar.style.top = top + "px";
+
+    const focusTarget = calendar.querySelector(".calendar-day.selected") ||
+                        calendar.querySelector(".calendar-day.has-races");
+    if (focusTarget) focusTarget.focus();
+}
+
+function renderCalendar() {
+    const grid = document.getElementById("calendar-grid");
+    grid.innerHTML = "";
+
+    document.getElementById("calendar-month").textContent =
+        calendarMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+    // Only allow paging between the first and last months that have race days
+    const first = parseDay(raceDays[0]);
+    const last = parseDay(raceDays[raceDays.length - 1]);
+    const monthIndex = function (d) { return d.getFullYear() * 12 + d.getMonth(); };
+    document.getElementById("calendar-prev").disabled = monthIndex(calendarMonth) <= monthIndex(first);
+    document.getElementById("calendar-next").disabled = monthIndex(calendarMonth) >= monthIndex(last);
+
+    ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].forEach(function (name) {
+        grid.append(makeElement("span", "calendar-weekday", name));
+    });
+
+    // Blank cells before the 1st, so it lands on the right weekday
+    for (let i = 0; i < calendarMonth.getDay(); i++) {
+        grid.append(makeElement("span", "calendar-blank"));
+    }
+
+    const daysInMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0).getDate();
+    for (let d = 1; d <= daysInMonth; d++) {
+        const key = dayKey(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth(), d));
+        const hasRaces = raceDays.includes(key);
+
+        const cell = makeElement("button", "calendar-day" +
+            (hasRaces ? " has-races" : "") + (key === currentDate ? " selected" : ""), d);
+        cell.type = "button";
+        cell.disabled = !hasRaces;
+        cell.setAttribute("aria-label", formatDay(key) + (hasRaces ? "" : ", no race data"));
+        if (key === currentDate) cell.setAttribute("aria-current", "date");
+        if (hasRaces) {
+            cell.addEventListener("click", function () { selectDay(key); });
+        }
+        grid.append(cell);
+    }
+}
+
+function moveCalendarMonth(step) {
+    calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + step, 1);
+    renderCalendar();
+}
+
+document.getElementById("calendar-prev").addEventListener("click", function () { moveCalendarMonth(-1); });
+document.getElementById("calendar-next").addEventListener("click", function () { moveCalendarMonth(1); });
+
+document.querySelectorAll(".date-button").forEach(function (button) {
+    button.addEventListener("click", function (event) {
+        event.stopPropagation();
+        if (calendarIsOpen() && calendar.opener === button) closeCalendar();
+        else openCalendar(button);
+    });
+});
+
+// Clicking anywhere else closes the calendar (without closing the panel underneath)
+document.addEventListener("click", function (event) {
+    if (!calendarIsOpen()) return;
+    if (calendar.contains(event.target) || event.target.closest(".date-button")) return;
+    closeCalendar();
+    // A click on the dark backdrop only closes the calendar, not the panel too
+    if (event.target.classList.contains("panel-backdrop")) event.stopPropagation();
+}, true);
+
+// Don't leave it floating away from its button
+window.addEventListener("resize", closeCalendar);
+document.addEventListener("scroll", function (event) {
+    if (calendarIsOpen() && !calendar.contains(event.target)) closeCalendar();
+}, true);       // true: also catches scrolling inside a panel
 
 
 /* ---------- 4. TODAY'S RACES ---------- */
@@ -701,9 +884,9 @@ document.getElementById("note-form").addEventListener("submit", function (event)
 async function start() {
     await loadUser();
     renderNotes();
-    await loadTracks();
-    const first = trackSelects()[0];
-    if (first && first.value) loadRacecard(first.value);
+    await loadDays();
+    const tracks = await loadTracks();
+    if (tracks.length > 0) loadRacecard(tracks[0].id);
 }
 
 start();

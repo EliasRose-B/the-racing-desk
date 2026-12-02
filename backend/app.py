@@ -156,19 +156,29 @@ def health():
     })
 
 
-# Racecourses for the dropdown
+# Race days we have data for, for the calendar.
+# An empty list means only the undated demo data exists.
+@app.route("/api/days", methods=["GET"])
+@login_required
+def days():
+    all_days = racing_data.list_days()
+    return jsonify({"days": all_days, "latest": all_days[-1] if all_days else None})
+
+
+# Racecourses running on a day, for the dropdown
 @app.route("/api/tracks", methods=["GET"])
 @login_required
 def tracks():
-    return jsonify({"tracks": racing_data.list_tracks()})
+    date = racing_data.resolve_day(request.args.get("date"))
+    return jsonify({"date": date, "tracks": racing_data.list_tracks(date)})
 
 
-# Today's races, runners and odds for one racecourse
+# One day's races, runners and odds for one racecourse
 @app.route("/api/racecard", methods=["GET"])
 @login_required
 def racecard():
     track = request.args.get("track", "belmont")
-    card = racing_data.get_racecard(track)
+    card = racing_data.get_racecard(track, request.args.get("date"))
 
     if card is None:
         return jsonify({"error": "No racecard found for that track."}), 404
@@ -192,7 +202,7 @@ def chat():
     racecard_text = None
     track = data.get("track")
     if track:
-        card = racing_data.get_racecard(track)
+        card = racing_data.get_racecard(track, data.get("date"))
         racecard_text = racing_data.racecard_for_ami(card, data.get("race"))
 
     try:
@@ -214,11 +224,11 @@ def chat():
 
 
 if __name__ == "__main__":
-    # Check races.json for mistakes every time the app starts
-    problems, notes = racing_data.check_data()
+    # Check the race files for mistakes every time the app starts
+    problems, notes = racing_data.check_all()
     for message in problems:
-        print("races.json ERROR:  ", message)
+        print("RACE DATA ERROR:  ", message)
     for message in notes:
-        print("races.json WARNING:", message)
+        print("RACE DATA WARNING:", message)
 
     app.run(debug=True, port=5000)

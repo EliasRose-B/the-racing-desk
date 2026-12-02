@@ -1166,7 +1166,7 @@ body.panel-open {
     margin-bottom: 18px;
 }
 
-.track-bar span {
+.track-bar > span {
     font-family: Arial, sans-serif;
     font-size: 11px;
     letter-spacing: 2px;
@@ -1191,13 +1191,13 @@ body.panel-open {
     border-bottom: 1px solid #3d3247;
 }
 
-.ami-track-bar span {
+.ami-track-bar > span {
     color: #c3b5cf;
 }
 
 .ami-track-bar .track-select {
     flex: 1;
-    min-width: 0;
+    min-width: 150px;           /* wraps onto its own line rather than cutting off the name */
     background: #2a2131;
     border-color: #4d3f59;
     color: #f1e6fa;
@@ -1294,4 +1294,178 @@ body.panel-open {
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
+}
+
+/* ===================================================== */
+/* RACE DAY CALENDAR                                     */
+/* ===================================================== */
+
+.date-button[hidden],
+.desk-date[hidden],
+.calendar[hidden] {
+    display: none;
+}
+
+.selector-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.selector-row .track-select,
+.racecourse-selector .selector-row select {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* The button that shows the chosen day and opens the calendar */
+.date-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: #fffaf0;
+    border: 1px solid #9b856e;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #29221c;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.date-button:hover {
+    border-color: #79509b;
+}
+
+.racecourse-selector .date-button {
+    padding: 13px;
+}
+
+/* On the dark desk */
+.desk-heading .date-button {
+    background: rgba(255, 250, 240, 0.08);
+    border-color: #8055a6;
+    color: #f4e8d6;
+    font-size: 14px;
+}
+
+/* In Ami's dark drawer */
+.ami-track-bar .date-button {
+    background: #2a2131;
+    border-color: #4d3f59;
+    color: #f1e6fa;
+    font-size: 14px;
+}
+
+.calendar {
+    position: fixed;
+    z-index: 200;               /* above the panels */
+    width: 290px;
+    padding: 16px;
+    background: #f7efe0;
+    color: #29221c;
+    border: 1px solid #c3ae8f;
+    box-shadow: 6px 14px 30px rgba(0, 0, 0, 0.45);
+    animation: fade-in 0.15s ease;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.calendar-header strong {
+    font-size: 17px;
+}
+
+.calendar-nav {
+    width: 32px;
+    height: 32px;
+    background: #e2d4bb;
+    border: 1px solid #c3ae8f;
+    color: #33243d;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.calendar-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-weekday {
+    padding-bottom: 4px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #8a7660;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    background: none;
+    border: 1px solid transparent;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #b9a78f;             /* days without data are faded */
+}
+
+.calendar-day.has-races {
+    position: relative;
+    background: #ece0f5;
+    color: #33243d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* A small dot marks race days */
+.calendar-day.has-races::after,
+.calendar-dot {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #79509b;
+}
+
+.calendar-day.has-races::after {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    transform: translateX(-50%);
+}
+
+.calendar-day.has-races:hover {
+    border-color: #79509b;
+}
+
+.calendar-day.selected {
+    background: #79509b;
+    color: #fff;
+}
+
+.calendar-day.selected::after {
+    background: #fff;
+}
+
+.calendar-key {
+    margin-top: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #6b5a48;
+}
+
+.calendar-key .calendar-dot {
+    margin-right: 6px;
+    vertical-align: middle;
 }

@@ -1,7 +1,24 @@
-# Filling in races.json with a real race day
+# Adding real race days
 
-The Racing Desk reads all its races, horses, odds and results from `races.json`.
-For the demo, fill it with **one real past race day** copied from official sources.
+The Racing Desk reads its races, horses, odds and results from **one file per race day**
+in the `data/races/` folder, named by date:
+
+```
+data/races/
+    2026-05-01.json
+    2026-05-02.json
+    2026-05-03.json
+```
+
+- The name must be the date as `YYYY-MM-DD.json`. The calendar on the site offers exactly
+  these days, and opens on the latest one.
+- Each day file has the same layout as `races.json` (described below), with every track
+  that raced that day. A track can be missing from some days: the racecourse dropdown only
+  lists that day's tracks.
+- While `data/races/` is empty, the site shows the fictional demo data in `races.json`
+  and hides the calendar.
+
+Copy each day from official sources (below).
 
 ## Where to get the information
 
@@ -23,7 +40,8 @@ it may get them wrong.
 ```
 
 - `source`: `"historical"` for a real past day, `"demo"` for made-up horses.
-- `source_label`: shown on every panel, so say which day and where the data came from.
+- `source_label`: shown on every panel, so say where the data came from. (The panels
+  show the date from the file name already.)
 
 ## One track
 
@@ -88,5 +106,6 @@ In the terminal, from the project folder:
 python backend/racing_data.py
 ```
 
-It tells you about missing commas, misspelled fields, odds in the wrong format and so on.
-The same check also runs every time you start the app.
+It checks every day file in `data/races/` and tells you about missing commas, misspelled
+fields, odds in the wrong format, files named wrongly and so on. Each message starts with
+the file it's about. The same check also runs every time you start the app.
