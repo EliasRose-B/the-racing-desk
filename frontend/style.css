@@ -584,6 +584,7 @@ body.panel-open {
 
 .chat-form {
     display: flex;
+    flex-wrap: wrap;            /* the character count sits on its own line */
     gap: 10px;
     padding: 18px 22px;
     border-top: 1px solid #3d3247;
@@ -1468,4 +1469,27 @@ body.panel-open {
 .calendar-key .calendar-dot {
     margin-right: 6px;
     vertical-align: middle;
+}
+
+/* ===================================================== */
+/* CHARACTER COUNT UNDER THE AMI MESSAGE BOX             */
+/* ===================================================== */
+
+.chat-count {
+    flex-basis: 100%;
+    margin-top: -4px;
+    text-align: right;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #8f7fa0;
+}
+
+.chat-count.near-limit {
+    color: #e0b25c;
+}
+
+.chat-count.at-limit {
+    color: #f08a8a;
+    font-weight: bold;
 }

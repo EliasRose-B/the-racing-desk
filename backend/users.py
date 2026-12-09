@@ -115,3 +115,23 @@ def record_failure(address):
 
 def clear_failures(address):
     _failed.pop(address, None)
+
+
+# ---------------------------------------------------------------
+# Slow down account spam: at most 3 new accounts per hour
+# from one address.
+# ---------------------------------------------------------------
+
+MAX_SIGNUPS = 3
+SIGNUP_WINDOW_SECONDS = 3600
+_signups = {}
+
+
+def too_many_signups(address):
+    recent = [t for t in _signups.get(address, []) if time.time() - t < SIGNUP_WINDOW_SECONDS]
+    _signups[address] = recent
+    return len(recent) >= MAX_SIGNUPS
+
+
+def record_signup(address):
+    _signups.setdefault(address, []).append(time.time())

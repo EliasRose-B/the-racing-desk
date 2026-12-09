@@ -23,6 +23,11 @@ async function loadUser() {
         const data = await response.json();
         const name = data.user.display_name;
         NOTES_KEY = "racingDeskNotes:" + data.user.username;   // each account gets its own notebook
+        if (data.limits && data.limits.question_chars) {
+            chatInput.maxLength = data.limits.question_chars;    // the server decides the limit
+            questionsLeftToday = data.limits.questions_left_today;
+            updateChatCount();
+        }
         loadVoiceSetting(data.user.username);                  // ...and its own voice setting
 
         document.getElementById("desk-greeting").textContent = "Good day, " + name + ". Welcome to your desk.";
@@ -96,6 +101,30 @@ const chatInput = document.getElementById("chat-input");
 const chatSend = document.getElementById("chat-send");
 const chatMessages = document.getElementById("chat-messages");
 
+// "120 / 500 · 48 questions left today" under the message box,
+// warning as the question gets close to the character limit
+const chatCount = document.getElementById("chat-count");
+let questionsLeftToday = null;          // from the server; null until we know
+
+function updateChatCount() {
+    const limit = chatInput.maxLength;
+    const used = chatInput.value.length;
+    const left = limit - used;
+
+    let text = used >= limit
+        ? used + " / " + limit + " · limit reached"
+        : used + " / " + limit;
+    if (typeof questionsLeftToday === "number") {
+        text += " · " + questionsLeftToday + (questionsLeftToday === 1 ? " question" : " questions") + " left today";
+    }
+    chatCount.textContent = text;
+    chatCount.classList.toggle("near-limit", left <= limit * 0.1 && left > 0);
+    chatCount.classList.toggle("at-limit", left <= 0);
+}
+
+chatInput.addEventListener("input", updateChatCount);
+updateChatCount();
+
 // The whole conversation, in the format Claude expects:
 // [{ role: "user", content: "..." }, { role: "assistant", content: "..." }]
 const conversation = [];
@@ -120,6 +149,7 @@ chatForm.addEventListener("submit", async function (event) {
     conversation.push({ role: "user", content: text });
 
     chatInput.value = "";
+    updateChatCount();
     chatSend.disabled = true;
     const thinking = addBubble("Ami is thinking…", "ami thinking");
 
@@ -148,6 +178,11 @@ chatForm.addEventListener("submit", async function (event) {
 
         addListenButton(bubble, data.response);
         if (voiceOn) speak(data.response, bubble);
+
+        if (typeof data.questions_left_today === "number") {
+            questionsLeftToday = data.questions_left_today;
+            updateChatCount();
+        }
 
     } catch (error) {
         thinking.remove();
@@ -340,7 +375,8 @@ function hasResults(race) {
 // Open Ami with a question already typed in
 function askAmiAbout(question) {
     openPanel("ami-view");
-    chatInput.value = question;
+    chatInput.value = question.slice(0, chatInput.maxLength);
+    updateChatCount();
     chatInput.focus();
 }
 

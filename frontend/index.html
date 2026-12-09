@@ -269,9 +269,11 @@
             </div>
 
             <form class="chat-form" id="chat-form">
+                <!-- maxlength is replaced with the server's limit from /api/me -->
                 <input type="text" id="chat-input" placeholder="Ask Ami a question…"
-                       autocomplete="off" maxlength="1000">
+                       autocomplete="off" maxlength="500" aria-describedby="chat-count">
                 <button type="submit" id="chat-send">SEND</button>
+                <span class="chat-count" id="chat-count" aria-live="polite"></span>
             </form>
 
         </section>

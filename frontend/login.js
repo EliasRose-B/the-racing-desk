@@ -1,6 +1,7 @@
 /* THE RACING DESK — Sign in / create account page */
 
 let mode = "login";      // "login" or "signup"
+let inviteRequired = false;   // the server says whether new accounts need an invite code
 
 const form = document.getElementById("login-form");
 const errorBox = document.getElementById("login-error");
@@ -17,6 +18,9 @@ function setMode(newMode) {
     });
     document.querySelectorAll(".signup-only").forEach(function (el) {
         el.hidden = !signingUp;
+    });
+    document.querySelectorAll(".invite-only").forEach(function (el) {
+        el.hidden = !(signingUp && inviteRequired);
     });
 
     document.getElementById("login-title").textContent = signingUp ? "Pull up a chair." : "Welcome back.";
@@ -42,6 +46,7 @@ form.addEventListener("submit", async function (event) {
     };
     if (mode === "signup") {
         body.display_name = document.getElementById("display-name").value.trim();
+        if (inviteRequired) body.invite_code = document.getElementById("invite-code").value.trim();
     }
 
     if (!body.username || !body.password) {
@@ -67,3 +72,12 @@ form.addEventListener("submit", async function (event) {
         submit.disabled = false;
     }
 });
+
+// Ask the server whether signing up needs an invite code
+fetch("/api/signup-info")
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+        inviteRequired = Boolean(data.invite_required);
+        setMode(mode);                  // show or hide the invite field
+    })
+    .catch(function () { /* the server will still say if a code is needed */ });

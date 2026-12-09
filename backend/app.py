@@ -2,6 +2,7 @@
 app.py - The Racing Desk backend.
 """
 
+import hmac
 import os
 import secrets
 from datetime import timedelta
@@ -9,6 +10,7 @@ from functools import wraps
 from pathlib import Path
 
 from flask import Flask, request, jsonify, send_from_directory, session, redirect
+from werkzeug.middleware.proxy_fix import ProxyFix
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,10 +19,67 @@ FRONTEND = ROOT / "frontend"
 load_dotenv(ROOT / ".env")
 
 from ami import Ami
+import limits
 import racing_data
 import users
 
 app = Flask(__name__)
+
+# PRODUCTION=1 in the server's settings (e.g. on Render) turns on the
+# extra protection a public site needs. Leave it out on your own computer.
+PRODUCTION = os.getenv("PRODUCTION", "").strip().lower() in ("1", "true", "yes")
+
+if PRODUCTION:
+    # Render sits in front of the app. This makes request.remote_addr the
+    # visitor's real address instead of Render's, so the login lockout
+    # blocks the person guessing passwords, not every visitor at once.
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+
+
+# ---------------------------------------------------------------
+# LIMITS ON QUESTIONS TO AMI
+# ---------------------------------------------------------------
+
+# The longest question a user can ask Ami. The chat box reads this
+# number from /api/me, so change it here only.
+MAX_QUESTION_CHARS = 500
+
+# Ami's replies come back from the browser as conversation history.
+# They're never longer than this, so anything bigger has been tampered with.
+MAX_REPLY_CHARS = 8000
+
+# Only the most recent messages are sent to Claude, to keep each request small.
+MAX_HISTORY_MESSAGES = 30
+
+
+def check_messages(messages):
+    """
+    Make sure the conversation from the browser is the right shape and size.
+    Returns (messages_to_send, None) or (None, "error message").
+    """
+    if not isinstance(messages, list) or not messages:
+        return None, "Please provide a list of messages."
+
+    for message in messages:
+        if not isinstance(message, dict) or message.get("role") not in ("user", "assistant"):
+            return None, "Each message needs a role of user or assistant."
+        content = message.get("content")
+        if not isinstance(content, str) or not content.strip():
+            return None, "Messages can't be empty."
+        if message["role"] == "user" and len(content) > MAX_QUESTION_CHARS:
+            return None, f"Please keep questions to {MAX_QUESTION_CHARS} characters or fewer."
+        if message["role"] == "assistant" and len(content) > MAX_REPLY_CHARS:
+            return None, "That conversation looks too long. Please refresh the page and start again."
+
+    if messages[-1]["role"] != "user":
+        return None, "The last message should be your question."
+
+    # Keep only recent history, starting on a question (Claude expects that)
+    recent = messages[-MAX_HISTORY_MESSAGES:]
+    while recent[0]["role"] != "user":
+        recent = recent[1:]
+
+    return [{"role": m["role"], "content": m["content"]} for m in recent], None
 
 
 # ---------------------------------------------------------------
@@ -30,6 +89,8 @@ app = Flask(__name__)
 # The secret key signs the login cookie so nobody can fake one.
 # Put a long random SECRET_KEY in .env (see the instructions).
 secret = os.getenv("SECRET_KEY")
+if not secret and PRODUCTION:
+    raise RuntimeError("SECRET_KEY must be set when PRODUCTION is on.")
 if not secret:
     print("WARNING: SECRET_KEY is missing from .env. Using a temporary one, "
           "so everyone will be logged out whenever the app restarts.")
@@ -39,10 +100,45 @@ app.config.update(
     SECRET_KEY=secret,
     SESSION_COOKIE_HTTPONLY=True,          # page scripts can't read the cookie
     SESSION_COOKIE_SAMESITE="Lax",         # other sites can't use it
+    SESSION_COOKIE_SECURE=PRODUCTION,      # only sent over https on the live site
+    MAX_CONTENT_LENGTH=256 * 1024,         # refuse request bodies over 256 KB
     PERMANENT_SESSION_LIFETIME=timedelta(days=7),
 )
 
 users.init_db()
+limits.init_db()
+
+# If SIGNUP_CODE is set in .env, new accounts need that code (an invite
+# code you give to people). Leave it empty to let anyone sign up.
+SIGNUP_CODE = os.getenv("SIGNUP_CODE", "").strip()
+
+
+# ---------------------------------------------------------------
+# SECURITY HEADERS ON EVERY RESPONSE
+# ---------------------------------------------------------------
+
+CONTENT_SECURITY_POLICY = "; ".join([
+    "default-src 'self'",          # only load things from this site
+    "img-src 'self' data:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",      # nobody can put the desk inside their page
+])
+
+
+@app.after_request
+def security_headers(response):
+    response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "same-origin"
+    if PRODUCTION:
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
+    # Signed-in pages and API answers shouldn't be kept in shared caches
+    if request.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 def current_user():
@@ -95,14 +191,33 @@ def static_files(filename):
 # ACCOUNT API
 # ---------------------------------------------------------------
 
+# Tells the sign-in page whether to ask for an invite code
+@app.route("/api/signup-info", methods=["GET"])
+def signup_info():
+    return jsonify({"invite_required": bool(SIGNUP_CODE)})
+
+
 @app.route("/api/signup", methods=["POST"])
 def signup():
+    address = request.remote_addr or "unknown"
+    if users.too_many_signups(address):
+        return jsonify({"error": "Too many new accounts from here. Please try again later."}), 429
+
     data = request.get_json(silent=True) or {}
+
+    if SIGNUP_CODE:
+        code = str(data.get("invite_code") or "").strip()
+        # compare_digest takes the same time however much of the code is right
+        if not hmac.compare_digest(code.encode(), SIGNUP_CODE.encode()):
+            return jsonify({"error": "That invite code isn't right."}), 403
+
     user, error = users.create_user(
         data.get("username"), data.get("display_name"), data.get("password")
     )
     if error:
         return jsonify({"error": error}), 400
+
+    users.record_signup(address)
 
     session.clear()
     session["user_id"] = user["id"]
@@ -140,7 +255,14 @@ def logout():
 @app.route("/api/me", methods=["GET"])
 @login_required
 def me():
-    return jsonify({"user": current_user()})
+    user = current_user()
+    return jsonify({
+        "user": user,
+        "limits": {
+            "question_chars": MAX_QUESTION_CHARS,
+            "questions_left_today": limits.remaining_today(user["id"])
+        }
+    })
 
 
 # ---------------------------------------------------------------
@@ -191,12 +313,16 @@ def racecard():
 @login_required
 def chat():
     data = request.get_json(silent=True) or {}
-    messages = data.get("messages")
+    messages, error = check_messages(data.get("messages"))
 
-    if not isinstance(messages, list) or not messages:
-        return jsonify({
-            "error": "Please provide a list of messages."
-        }), 400
+    if error:
+        return jsonify({"error": error}), 400
+
+    # Count this question against the user's allowance (and the site's)
+    user_id = session["user_id"]
+    refused = limits.use_question(user_id)
+    if refused:
+        return jsonify({"error": refused}), 429
 
     # Which racecard the user has open, so Ami can see it
     racecard_text = None
@@ -209,17 +335,17 @@ def chat():
         ami = Ami()
         reply = ami.chat(messages, racecard=racecard_text)
 
-        return jsonify({"response": reply})
-
-    except ValueError as error:
-        return jsonify({"error": str(error)}), 503
+        return jsonify({
+            "response": reply,
+            "questions_left_today": limits.remaining_today(user_id)
+        })
 
     except Exception as error:
-        # TEMPORARY: shows the real error in the chat while we debug.
-        # Change back to a friendly message before deploying.
+        # The details go to the server log only: they can mention keys,
+        # settings or internals that visitors shouldn't see.
         print("AMI ERROR:", repr(error))
         return jsonify({
-            "error": "DEBUG: " + repr(error)
+            "error": "Ami can't answer right now. Please try again in a moment."
         }), 502
 
 
@@ -231,4 +357,6 @@ if __name__ == "__main__":
     for message in notes:
         print("RACE DATA WARNING:", message)
 
-    app.run(debug=True, port=5000)
+    # Debug mode shows code and a console on errors: fine on your own
+    # computer, never on a public site.
+    app.run(debug=not PRODUCTION, port=5000)

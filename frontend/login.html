@@ -47,6 +47,12 @@
                     <small class="signup-only" hidden>At least 8 characters.</small>
                 </label>
 
+                <!-- Only shown when the site needs an invite code (SIGNUP_CODE in .env) -->
+                <label class="field invite-only" hidden>
+                    <span>Invite code</span>
+                    <input type="text" id="invite-code" maxlength="100" autocomplete="off">
+                </label>
+
                 <p class="login-error" id="login-error" role="alert"></p>
 
                 <button type="submit" class="race-button login-submit" id="login-submit">SIGN IN →</button>
