@@ -1,0 +1,22 @@
+# Render Blueprint for The Racing Desk.
+# On render.com: New > Blueprint, pick this repository, and Render sets up
+# the web service from this file. It asks you for the values marked sync: false.
+
+services:
+  - type: web
+    name: the-racing-desk
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # gunicorn is a production web server; Flask's own one is for development only
+    startCommand: gunicorn --chdir backend --workers 1 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PRODUCTION
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true          # Render makes a long random one for you
+      - key: ANTHROPIC_API_KEY
+        sync: false                  # you paste it in when creating the service
+      - key: SIGNUP_CODE
+        sync: false                  # invite code so strangers can't sign up
