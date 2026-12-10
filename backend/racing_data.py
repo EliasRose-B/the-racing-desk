@@ -164,6 +164,13 @@ def racecard_for_ami(card, race_number=None):
             f"Post {race.get('post_time', '?')} | {race.get('distance', '?')} | "
             f"{race.get('surface', '?')} | {race.get('class', '?')} | Purse {race.get('purse', '?')}"
         )
+        extras = [f"{label} {race[key]}" for label, key in [
+            ("condition", "track_condition"), ("for", "age_restriction"), ("", "sex_restriction"),
+            ("winning time", "winning_time"), ("$2 win pays", "win_payoff"), ("place", "place_payoff"),
+            ("show", "show_payoff"), ("winning owner", "winning_owner"), ("breeder", "winning_breeder"),
+            ("also scratched", "scratches")] if race.get(key)]
+        if extras:
+            lines.append("  " + " | ".join(e.strip() for e in extras))
         for h in race["runners"]:
             parts = [f"#{h.get('program', '?')} {h['name']}"]
             if h.get("scratched"):
@@ -190,8 +197,9 @@ def racecard_for_ami(card, race_number=None):
 ODDS_PATTERN = re.compile(r"^\d+(\.\d+)?(\s*[-/]\s*\d+(\.\d+)?)?$")   # 5-2, 5/2 or 3.40 (= 3.40-1)
 
 RACE_REQUIRED = ["number", "name", "post_time", "distance", "surface", "class", "purse", "runners"]
-RUNNER_REQUIRED = ["program", "name", "morning_line"]
-RUNNER_KNOWN = RUNNER_REQUIRED + ["age", "sex", "colour", "sire", "dam", "trainer", "jockey",
+RUNNER_REQUIRED = ["program", "name"]
+# morning_line is optional: some sources (e.g. At The Races) only give final odds
+RUNNER_KNOWN = RUNNER_REQUIRED + ["morning_line", "age", "sex", "colour", "sire", "dam", "trainer", "jockey",
                                   "form", "live_odds", "finish", "scratched", "note"]
 
 

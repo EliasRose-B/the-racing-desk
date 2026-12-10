@@ -1,0 +1,1766 @@
+{
+  "source": "historical",
+  "source_label": "Historical race data. Sources: Equibase race cards; odds and uncovered races from At The Races",
+  "tracks": {
+    "belmont": {
+      "name": "Belmont Park",
+      "races": [
+        {
+          "number": 1,
+          "name": "Starter Allowance",
+          "post_time": "11:43 AM ET",
+          "distance": "1 1/16 miles",
+          "surface": "Dirt",
+          "class": "Starter Allowance",
+          "purse": "$75,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Salvation",
+              "trainer": "Mertkan Kantarmaci",
+              "jockey": "Manuel Franco",
+              "live_odds": "6-4",
+              "finish": 1,
+              "note": "Favourite"
+            },
+            {
+              "program": 7,
+              "name": "Sequential",
+              "jockey": "Christopher Elliott",
+              "live_odds": "5-1",
+              "finish": 2
+            },
+            {
+              "program": 8,
+              "name": "Ez Roll",
+              "jockey": "Dylan Davis",
+              "live_odds": "4-1",
+              "finish": 3,
+              "note": "Joint 2nd favourite"
+            },
+            {
+              "program": 4,
+              "name": "First Call Bob",
+              "live_odds": "8-1",
+              "finish": 4
+            },
+            {
+              "program": 6,
+              "name": "Swiss Army Knife",
+              "live_odds": "40-1",
+              "finish": 5
+            },
+            {
+              "program": 3,
+              "name": "Hot Property",
+              "live_odds": "10-1",
+              "finish": 6
+            },
+            {
+              "program": 9,
+              "name": "Twohonestmischief",
+              "live_odds": "4-1",
+              "finish": 7,
+              "note": "Joint 2nd favourite"
+            }
+          ],
+          "track_condition": "Muddy",
+          "winning_time": "1:42.30",
+          "win_payoff": "$4.78",
+          "place_payoff": "$2.74",
+          "show_payoff": "$2.14",
+          "age_restriction": "Three Year Old and Upward",
+          "winning_owner": "Goldfarb, Sanford J., Sun-Will Stable LLC, Five Horsemen Stables and Mandal, Abdool J.",
+          "winning_breeder": "Three Chimneys Farm, LLC",
+          "scratches": "Chief Liam (RegVet-Injured), Brazilian Conexao (Stewards)"
+        },
+        {
+          "number": 2,
+          "name": "Maiden Claiming",
+          "post_time": "12:12 PM ET",
+          "distance": "7 furlongs",
+          "surface": "Dirt",
+          "class": "Maiden Claiming",
+          "purse": "$49,000",
+          "runners": [
+            {
+              "program": 7,
+              "name": "Hurricane Kaz",
+              "trainer": "Dimitrios K. Synnefias",
+              "jockey": "Julio A. Hernandez",
+              "live_odds": "4-1",
+              "finish": 1,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 4,
+              "name": "Irish Goodbye",
+              "jockey": "Manuel Franco",
+              "live_odds": "10-11",
+              "finish": 2,
+              "note": "Favourite"
+            },
+            {
+              "program": 8,
+              "name": "Always Honest",
+              "jockey": "Rocco Bowen",
+              "live_odds": "20-1",
+              "finish": 3
+            },
+            {
+              "program": 12,
+              "name": "Where's Your Boom",
+              "live_odds": "5-1",
+              "finish": 4
+            },
+            {
+              "program": 10,
+              "name": "True Adirondacker",
+              "live_odds": "25-1",
+              "finish": 5
+            },
+            {
+              "program": 13,
+              "name": "Nordic Fyre",
+              "live_odds": "20-1",
+              "finish": 6
+            },
+            {
+              "program": 2,
+              "name": "Nickerson",
+              "live_odds": "40-1",
+              "finish": 7
+            },
+            {
+              "program": 1,
+              "name": "Thirsted",
+              "live_odds": "16-1",
+              "finish": 8
+            },
+            {
+              "program": 9,
+              "name": "Thundertaker",
+              "live_odds": "40-1",
+              "finish": 9
+            },
+            {
+              "program": 11,
+              "name": "In Front Runner",
+              "live_odds": "15-2",
+              "finish": 10
+            },
+            {
+              "program": 5,
+              "name": "Hellz Kitchen",
+              "live_odds": "40-1",
+              "finish": 11
+            },
+            {
+              "program": 3,
+              "name": "Vinnie Bankerino",
+              "live_odds": "20-1",
+              "finish": 12
+            }
+          ],
+          "track_condition": "Muddy",
+          "winning_time": "1:23.47",
+          "win_payoff": "$12.50",
+          "place_payoff": "$4.94",
+          "show_payoff": "$4.26",
+          "age_restriction": "Three Year Old and Upward",
+          "winning_owner": "Peter Kazamias",
+          "winning_breeder": "Kaz Hill Farm",
+          "scratches": "Bitter Banker (Stewards)"
+        },
+        {
+          "number": 3,
+          "name": "Allowance",
+          "post_time": "12:43 PM ET",
+          "distance": "one and one sixteenth miles on the all weather track",
+          "surface": "All Weather (off turf)",
+          "class": "Allowance",
+          "purse": "$105,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Miss Picky",
+              "trainer": "Amelia J. Green",
+              "jockey": "Jaime Rodriguez",
+              "live_odds": "20-1",
+              "finish": 1
+            },
+            {
+              "program": 8,
+              "name": "Nonna Lynne",
+              "jockey": "Manuel Franco",
+              "live_odds": "5-2",
+              "finish": 2,
+              "note": "Favourite"
+            },
+            {
+              "program": 6,
+              "name": "Baby Sassicaia",
+              "jockey": "Gokhan Kocakaya",
+              "live_odds": "25-1",
+              "finish": 3
+            },
+            {
+              "program": 11,
+              "name": "Correto",
+              "live_odds": "3-1",
+              "finish": 4,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 9,
+              "name": "Bobby M's Girl",
+              "live_odds": "20-1",
+              "finish": 5
+            },
+            {
+              "program": 4,
+              "name": "Interstatelovesong",
+              "live_odds": "5-1",
+              "finish": 6
+            },
+            {
+              "program": 5,
+              "name": "Planet Clare",
+              "live_odds": "11-2",
+              "finish": 7
+            },
+            {
+              "program": 12,
+              "name": "Racing Colors",
+              "live_odds": "33-1",
+              "finish": 8
+            },
+            {
+              "program": 3,
+              "name": "Tax Holiday (GB)",
+              "live_odds": "7-2",
+              "finish": 9
+            },
+            {
+              "program": 10,
+              "name": "Late Night Text",
+              "live_odds": "25-1",
+              "finish": 10
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:45.56",
+          "win_payoff": "$53.14",
+          "place_payoff": "$17.12",
+          "show_payoff": "$9.46",
+          "age_restriction": "Three Year Old and Upward",
+          "sex_restriction": "Fillies and Mares",
+          "winning_owner": "Repole Stable",
+          "winning_breeder": "Repole Stable, Inc.",
+          "scratches": "Flying Hawley (PrivVet-Illness), Toes (Off-Turf)"
+        },
+        {
+          "number": 4,
+          "name": "Allowance Optional Claiming",
+          "post_time": "1:11 PM ET",
+          "distance": "6 1/2 furlongs",
+          "surface": "Dirt",
+          "class": "Allowance Optional Claiming",
+          "purse": "$108,000",
+          "runners": [
+            {
+              "program": 4,
+              "name": "White Smoke Rising",
+              "trainer": "Charlton Baker",
+              "jockey": "Dylan Davis",
+              "live_odds": "4-1",
+              "finish": 1
+            },
+            {
+              "program": 3,
+              "name": "Praetor",
+              "jockey": "Manuel Franco",
+              "live_odds": "2-1",
+              "finish": 2,
+              "note": "Favourite"
+            },
+            {
+              "program": 1,
+              "name": "Oil Capital",
+              "jockey": "Jose Lezcano",
+              "live_odds": "4-1",
+              "finish": 3
+            },
+            {
+              "program": 7,
+              "name": "Caldo Candy",
+              "live_odds": "7-2",
+              "finish": 4,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 9,
+              "name": "Two Eagles River",
+              "live_odds": "9-2",
+              "finish": 5
+            },
+            {
+              "program": 2,
+              "name": "Toxic Gray",
+              "live_odds": "16-1",
+              "finish": 6
+            },
+            {
+              "program": 6,
+              "name": "Squire Creek",
+              "live_odds": "40-1",
+              "finish": 7
+            }
+          ],
+          "track_condition": "Muddy",
+          "winning_time": "1:15.43",
+          "win_payoff": "$11.18",
+          "place_payoff": "$5.86",
+          "show_payoff": "$3.76",
+          "age_restriction": "Three Year Old and Upward",
+          "winning_owner": "Albert Fried, Jr.",
+          "winning_breeder": "Three Chimneys Farm, LLC",
+          "scratches": "Barb (PrivVet-Illness), El Grande O (PrivVet-Illness)"
+        },
+        {
+          "number": 5,
+          "name": "New York Stallion Great White Way S. - Black Type",
+          "post_time": "1:41 PM ET",
+          "distance": "7 furlongs",
+          "surface": "Dirt",
+          "class": "Stakes",
+          "purse": "$300,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Ashcroft Lane",
+              "trainer": "Robert N. Falcone, Jr.",
+              "jockey": "Dylan Davis",
+              "live_odds": "5-2",
+              "finish": 1,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 8,
+              "name": "Professor Plum",
+              "jockey": "Manuel Franco",
+              "live_odds": "4-5",
+              "finish": 2,
+              "note": "Favourite"
+            },
+            {
+              "program": 5,
+              "name": "Tiz the Name",
+              "jockey": "Julio A. Hernandez",
+              "live_odds": "9-1",
+              "finish": 3
+            },
+            {
+              "program": 4,
+              "name": "Kaz' Special One",
+              "live_odds": "33-1",
+              "finish": 4
+            },
+            {
+              "program": 7,
+              "name": "Centrado",
+              "live_odds": "8-1",
+              "finish": 5
+            },
+            {
+              "program": 3,
+              "name": "Nystateofmind",
+              "live_odds": "40-1",
+              "finish": 6
+            },
+            {
+              "program": 6,
+              "name": "Bankingonit",
+              "live_odds": "9-1",
+              "finish": 7
+            },
+            {
+              "program": 2,
+              "name": "Keepmeinny",
+              "live_odds": "40-1",
+              "finish": 8
+            }
+          ],
+          "track_condition": "Good",
+          "winning_time": "1:23.36",
+          "win_payoff": "$6.64",
+          "place_payoff": "$3.90",
+          "show_payoff": "$3.08",
+          "age_restriction": "Two Year Old",
+          "winning_owner": "Politano, James and Northeast Racing, LLC",
+          "winning_breeder": "Sequel Stallions New York LLC & James Politano"
+        },
+        {
+          "number": 6,
+          "name": "Jockey Club Derby (Grade 2)",
+          "post_time": "2:10 PM ET",
+          "distance": "1 5/16 miles",
+          "surface": "Turf",
+          "class": "Grade 2 Stakes",
+          "purse": "$500,000",
+          "runners": [
+            {
+              "program": 8,
+              "name": "Chummers",
+              "trainer": "Raymond Handal",
+              "jockey": "Dylan Davis",
+              "live_odds": "16-1",
+              "finish": 1
+            },
+            {
+              "program": 6,
+              "name": "Caroline St. Beat",
+              "jockey": "Manuel Franco",
+              "live_odds": "5-1",
+              "finish": 2,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 3,
+              "name": "Venetian Prince (GB)",
+              "jockey": "Jason Watson",
+              "live_odds": "13-2",
+              "finish": 3
+            },
+            {
+              "program": 1,
+              "name": "Maho Bay (GB)",
+              "live_odds": "1-2",
+              "finish": 4,
+              "note": "Favourite"
+            },
+            {
+              "program": 7,
+              "name": "Bull Shoals",
+              "live_odds": "33-1",
+              "finish": 5
+            },
+            {
+              "program": 9,
+              "name": "Third Coast",
+              "live_odds": "10-1",
+              "finish": 6
+            },
+            {
+              "program": 4,
+              "name": "Quiet Power",
+              "live_odds": "20-1",
+              "finish": 7
+            },
+            {
+              "program": 5,
+              "name": "Protect and Defend",
+              "live_odds": "20-1",
+              "finish": 8
+            }
+          ],
+          "track_condition": "Yielding",
+          "winning_time": "2:09.66",
+          "win_payoff": "$32.56",
+          "place_payoff": "$10.36",
+          "show_payoff": "$6.06",
+          "age_restriction": "Three Year Old",
+          "winning_owner": "Handal, Raymond and Blue Bison Stable",
+          "winning_breeder": "Levings Racing LLC",
+          "scratches": "Go Grey (Stakes Scratch)"
+        },
+        {
+          "number": 7,
+          "name": "Jockey Club Oaks (Grade 3)",
+          "post_time": "2:42 PM ET",
+          "distance": "one and five sixteenth miles on the inner turf",
+          "surface": "Inner Turf",
+          "class": "Grade 3 Stakes",
+          "purse": "$500,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Paula's Choice",
+              "trainer": "Joe Sharp",
+              "jockey": "Dylan Davis",
+              "live_odds": "20-1",
+              "finish": 1
+            },
+            {
+              "program": 7,
+              "name": "Bless Her",
+              "jockey": "Manuel Franco",
+              "live_odds": "5-2",
+              "finish": 2,
+              "note": "Favourite"
+            },
+            {
+              "program": 5,
+              "name": "Mary Goodnight",
+              "jockey": "Ryan Munger",
+              "live_odds": "25-1",
+              "finish": 3
+            },
+            {
+              "program": 3,
+              "name": "Ramayana",
+              "live_odds": "9-1",
+              "finish": 4
+            },
+            {
+              "program": 2,
+              "name": "Raiding Party (IRE)",
+              "live_odds": "7-2",
+              "finish": 5
+            },
+            {
+              "program": 10,
+              "name": "Vauntingly (IRE)",
+              "live_odds": "8-1",
+              "finish": 6
+            },
+            {
+              "program": 9,
+              "name": "War Madam",
+              "live_odds": "16-1",
+              "finish": 7
+            },
+            {
+              "program": 11,
+              "name": "Siouxse",
+              "live_odds": "20-1",
+              "finish": 8
+            },
+            {
+              "program": 4,
+              "name": "Americathegreat",
+              "live_odds": "3-1",
+              "finish": 9,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 8,
+              "name": "Tulip",
+              "live_odds": "9-1",
+              "finish": 10
+            },
+            {
+              "program": 6,
+              "name": "Ati Girl",
+              "live_odds": "25-1",
+              "finish": 11
+            }
+          ],
+          "track_condition": "Yielding",
+          "winning_time": "2:11.57",
+          "win_payoff": "$68.18",
+          "place_payoff": "$24.26",
+          "show_payoff": "$14.78",
+          "age_restriction": "Three Year Old",
+          "sex_restriction": "Fillies",
+          "winning_owner": "Jordan V. Wycoff",
+          "winning_breeder": "Head of Plains, LLC"
+        },
+        {
+          "number": 8,
+          "name": "New York Stallion Fifth Avenue S. - Black Type",
+          "post_time": "3:15 PM ET",
+          "distance": "7 furlongs",
+          "surface": "Dirt",
+          "class": "Stakes",
+          "purse": "$300,000",
+          "runners": [
+            {
+              "program": 6,
+              "name": "Prime Aurora",
+              "trainer": "Abraham Gardea",
+              "jockey": "Edgard J. Zayas",
+              "live_odds": "6-5",
+              "finish": 1,
+              "note": "Favourite"
+            },
+            {
+              "program": 7,
+              "name": "Fireinhereyes",
+              "jockey": "Vincent Cheminaud",
+              "live_odds": "9-2",
+              "finish": 2
+            },
+            {
+              "program": 1,
+              "name": "Call Me Rosie",
+              "jockey": "Rocco Bowen",
+              "live_odds": "13-2",
+              "finish": 3
+            },
+            {
+              "program": 12,
+              "name": "Gnosis",
+              "live_odds": "16-1",
+              "finish": 4
+            },
+            {
+              "program": 4,
+              "name": "Lady Azul",
+              "live_odds": "20-1",
+              "finish": 5
+            },
+            {
+              "program": 8,
+              "name": "Bikini Changer",
+              "live_odds": "4-1",
+              "finish": 6,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 9,
+              "name": "Gold Control",
+              "live_odds": "12-1",
+              "finish": 7
+            },
+            {
+              "program": 2,
+              "name": "Financial Star",
+              "live_odds": "40-1",
+              "finish": 8
+            },
+            {
+              "program": 5,
+              "name": "Baby Dancer",
+              "live_odds": "33-1",
+              "finish": 9
+            },
+            {
+              "program": 10,
+              "name": "Soul Eclipse",
+              "live_odds": "14-1",
+              "finish": 10
+            },
+            {
+              "program": 3,
+              "name": "Ghost Busta",
+              "live_odds": "40-1",
+              "finish": 11
+            }
+          ],
+          "track_condition": "Good",
+          "winning_time": "1:25.23",
+          "win_payoff": "$4.32",
+          "place_payoff": "$2.76",
+          "show_payoff": "$2.44",
+          "age_restriction": "Two Year Old",
+          "sex_restriction": "Fillies",
+          "winning_owner": "Majestic View Farms International",
+          "winning_breeder": "Majestic View Farms Intl.",
+          "scratches": "Mom's On Break (Stakes Scratch)"
+        },
+        {
+          "number": 9,
+          "name": "Long Island Stakes (Grade 3)",
+          "post_time": "3:45 PM ET",
+          "distance": "1 3/8 miles",
+          "surface": "Turf",
+          "class": "Grade 3 Stakes",
+          "purse": "$250,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Vronti (GB)",
+              "trainer": "H. Graham Motion",
+              "jockey": "Jamie P. Spencer",
+              "live_odds": "3-1",
+              "finish": 1,
+              "note": "Joint favourite"
+            },
+            {
+              "program": 8,
+              "name": "Awesome Czech",
+              "jockey": "Vincent Cheminaud",
+              "live_odds": "9-2",
+              "finish": 2
+            },
+            {
+              "program": 7,
+              "name": "Don't Jinx It",
+              "jockey": "Antonio Fresu",
+              "live_odds": "16-1",
+              "finish": 3
+            },
+            {
+              "program": 9,
+              "name": "Stand the Rain",
+              "live_odds": "6-1",
+              "finish": 4
+            },
+            {
+              "program": 6,
+              "name": "Ontario",
+              "live_odds": "3-1",
+              "finish": 5,
+              "note": "Joint favourite"
+            },
+            {
+              "program": 5,
+              "name": "Onehotmess",
+              "live_odds": "10-1",
+              "finish": 6
+            },
+            {
+              "program": 4,
+              "name": "Midnight Concerto",
+              "live_odds": "5-1",
+              "finish": 7
+            },
+            {
+              "program": 2,
+              "name": "Kiamba (IRE)",
+              "live_odds": "10-1",
+              "finish": 8
+            }
+          ],
+          "track_condition": "Yielding",
+          "winning_time": "2:18.24",
+          "win_payoff": "$8.12",
+          "place_payoff": "$3.56",
+          "show_payoff": "$3.16",
+          "age_restriction": "Three Year Old and Upward",
+          "sex_restriction": "Fillies and Mares",
+          "winning_owner": "Andrew Stone",
+          "winning_breeder": "St Albans Bloodstock LLP",
+          "scratches": "Golden Sunshine (Stakes Scratch), Malibu Smart (Stakes Scratch)"
+        },
+        {
+          "number": 10,
+          "name": "Man o' War S. Presented by Horse Racing Ireland (Grade 2)",
+          "post_time": "4:17 PM ET",
+          "distance": "one and one fourth miles on the inner turf",
+          "surface": "Inner Turf",
+          "class": "Grade 2 Stakes",
+          "purse": "$500,000",
+          "runners": [
+            {
+              "program": 10,
+              "name": "Miss Justice (GB)",
+              "trainer": "Brian Meehan",
+              "jockey": "David Egan",
+              "live_odds": "7-1",
+              "finish": 1
+            },
+            {
+              "program": 1,
+              "name": "Market Timing",
+              "jockey": "Samuel Marin",
+              "live_odds": "10-1",
+              "finish": 2
+            },
+            {
+              "program": 4,
+              "name": "Facteur Cheval (IRE)",
+              "jockey": "Manuel Franco",
+              "live_odds": "9-2",
+              "finish": 3,
+              "note": "Joint 2nd favourite"
+            },
+            {
+              "program": 8,
+              "name": "Persica (IRE)",
+              "live_odds": "9-4",
+              "finish": 4,
+              "note": "Favourite"
+            },
+            {
+              "program": 6,
+              "name": "Sounds Like a Plan",
+              "live_odds": "13-2",
+              "finish": 5
+            },
+            {
+              "program": 5,
+              "name": "Haatem (IRE)",
+              "live_odds": "8-1",
+              "finish": 6
+            },
+            {
+              "program": 3,
+              "name": "Limited Liability",
+              "live_odds": "14-1",
+              "finish": 7
+            },
+            {
+              "program": 9,
+              "name": "A Bourbon for Toby",
+              "live_odds": "20-1",
+              "finish": 8
+            },
+            {
+              "program": 7,
+              "name": "Program Trading (GB)",
+              "live_odds": "9-2",
+              "finish": 9,
+              "note": "Joint 2nd favourite"
+            },
+            {
+              "program": 2,
+              "name": "Thundering",
+              "live_odds": "25-1",
+              "finish": 10
+            }
+          ],
+          "track_condition": "Yielding",
+          "winning_time": "2:05.23",
+          "win_payoff": "$12.72",
+          "place_payoff": "$6.94",
+          "show_payoff": "$4.64",
+          "age_restriction": "Three Year Old and Upward",
+          "winning_owner": "Sam Sangster",
+          "winning_breeder": "Al Shahania Stud"
+        }
+      ]
+    },
+    "churchill-downs": {
+      "name": "Churchill Downs",
+      "races": [
+        {
+          "number": 1,
+          "name": "Maiden Special Weight",
+          "post_time": "1:02 PM ET",
+          "distance": "1 1/16 miles",
+          "surface": "Dirt",
+          "class": "Maiden Special Weight",
+          "purse": "$120,000",
+          "runners": [
+            {
+              "program": 2,
+              "name": "Mel Went Home",
+              "trainer": "Robert Medina",
+              "jockey": "Junior Alvarado",
+              "live_odds": "11-8",
+              "finish": 1,
+              "note": "Favourite"
+            },
+            {
+              "program": 3,
+              "name": "Maximum Capital",
+              "jockey": "Luis Saez",
+              "live_odds": "14-1",
+              "finish": 2
+            },
+            {
+              "program": 1,
+              "name": "Barbey Pourtales",
+              "jockey": "Emmanuel Esquivel",
+              "live_odds": "33-1",
+              "finish": 3
+            },
+            {
+              "program": 6,
+              "name": "Violent Gal",
+              "live_odds": "9-1",
+              "finish": 4
+            },
+            {
+              "program": 4,
+              "name": "New York to Paris",
+              "live_odds": "13-2",
+              "finish": 5
+            },
+            {
+              "program": 5,
+              "name": "Fortune Cookie",
+              "live_odds": "2-1",
+              "finish": 6,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 7,
+              "name": "Neuromap",
+              "live_odds": "25-1",
+              "finish": 7
+            },
+            {
+              "program": 8,
+              "name": "Secret Light",
+              "live_odds": "8-1",
+              "finish": 8
+            },
+            {
+              "program": 9,
+              "name": "Delightful Beauty",
+              "live_odds": "40-1",
+              "finish": 9
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:45.04",
+          "win_payoff": "$5.12",
+          "place_payoff": "$3.04",
+          "show_payoff": "$2.64",
+          "age_restriction": "Two Year Old",
+          "sex_restriction": "Fillies",
+          "winning_owner": "August Dawn Farm",
+          "winning_breeder": "Grantley Acres"
+        },
+        {
+          "number": 2,
+          "name": "Maiden Special Weight",
+          "post_time": "1:29 PM ET",
+          "distance": "1 1/16 miles",
+          "surface": "Dirt",
+          "class": "Maiden Special Weight",
+          "purse": "$120,000",
+          "runners": [
+            {
+              "program": 10,
+              "name": "Gun for Glory",
+              "trainer": "Steven M. Asmussen",
+              "jockey": "Flavien Prat",
+              "live_odds": "4-6",
+              "finish": 1,
+              "note": "Favourite"
+            },
+            {
+              "program": 1,
+              "name": "Jackpot Rocket",
+              "jockey": "Junior Alvarado",
+              "live_odds": "10-3",
+              "finish": 2,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 6,
+              "name": "Justification",
+              "jockey": "Axel Concepcion",
+              "live_odds": "10-1",
+              "finish": 3
+            },
+            {
+              "program": 2,
+              "name": "Majestic Valor",
+              "live_odds": "14-1",
+              "finish": 4
+            },
+            {
+              "program": 4,
+              "name": "Freddy Tauber",
+              "live_odds": "7-1",
+              "finish": 5
+            },
+            {
+              "program": 5,
+              "name": "First Thought",
+              "live_odds": "33-1",
+              "finish": 6
+            },
+            {
+              "program": 7,
+              "name": "Mr. Popover",
+              "live_odds": "12-1",
+              "finish": 7
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:43.95",
+          "win_payoff": "$3.24",
+          "place_payoff": "$2.38",
+          "show_payoff": "$2.10",
+          "age_restriction": "Two Year Old",
+          "winning_owner": "Winchell Thoroughbreds LLC",
+          "winning_breeder": "Winchell Thoroughbreds LLC",
+          "scratches": "Heise (Trainer), Shacklebolt (Trainer), Objectivity (Trainer), Prize Performance (PrivVet-Illness)"
+        },
+        {
+          "number": 3,
+          "name": "Maiden Special Weight",
+          "post_time": "2:01 PM ET",
+          "distance": "7 furlongs",
+          "surface": "Dirt",
+          "class": "Maiden Special Weight",
+          "purse": "$120,000",
+          "runners": [
+            {
+              "program": 3,
+              "name": "Peppermint Quill",
+              "trainer": "Philip A. Bauer",
+              "jockey": "Junior Alvarado",
+              "live_odds": "1-1",
+              "finish": 1,
+              "note": "Favourite"
+            },
+            {
+              "program": 5,
+              "name": "Missy",
+              "jockey": "Brian Joseph Hernandez, Jr.",
+              "live_odds": "9-1",
+              "finish": 2
+            },
+            {
+              "program": 2,
+              "name": "Seaton Springs",
+              "jockey": "Emmanuel Esquivel",
+              "live_odds": "4-1",
+              "finish": 3,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 6,
+              "name": "Tess Me Not",
+              "live_odds": "7-1",
+              "finish": 4
+            },
+            {
+              "program": 9,
+              "name": "Never Been Better",
+              "live_odds": "33-1",
+              "finish": 5
+            },
+            {
+              "program": 1,
+              "name": "Vintage Charm",
+              "live_odds": "50-1",
+              "finish": 6
+            },
+            {
+              "program": 10,
+              "name": "Maxi Cat",
+              "live_odds": "50-1",
+              "finish": 7
+            },
+            {
+              "program": 7,
+              "name": "Black Listed",
+              "live_odds": "50-1",
+              "finish": 8
+            },
+            {
+              "program": 12,
+              "name": "Ohana Lulu",
+              "live_odds": "5-1",
+              "finish": 9
+            },
+            {
+              "program": 11,
+              "name": "Devarim",
+              "live_odds": "20-1",
+              "finish": 10
+            },
+            {
+              "program": 8,
+              "name": "Lucinda",
+              "live_odds": "16-1",
+              "finish": 11
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:25.10",
+          "win_payoff": "$5.90",
+          "place_payoff": "$3.56",
+          "show_payoff": "$2.92",
+          "age_restriction": "Two Year Old",
+          "sex_restriction": "Fillies",
+          "winning_owner": "Rigney Racing LLC",
+          "winning_breeder": "Moreau Bloodstock International, Inc. & Redmon Farm",
+          "scratches": "Let Love Reign (RegVet-Unsound)"
+        },
+        {
+          "number": 4,
+          "name": "Maiden Special Weight",
+          "post_time": "2:28 PM ET",
+          "distance": "1 mile",
+          "surface": "Turf",
+          "class": "Maiden Special Weight",
+          "purse": "$120,000",
+          "runners": [
+            {
+              "program": 3,
+              "name": "Fullback",
+              "trainer": "William I. Mott",
+              "jockey": "Junior Alvarado",
+              "live_odds": "2-1",
+              "finish": 1,
+              "note": "Favourite"
+            },
+            {
+              "program": 11,
+              "name": "Rogue Meteor",
+              "jockey": "Mario Gutierrez",
+              "live_odds": "7-1",
+              "finish": 2
+            },
+            {
+              "program": 8,
+              "name": "Just a Holiday",
+              "jockey": "Jose L. Ortiz",
+              "live_odds": "5-2",
+              "finish": 3,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 4,
+              "name": "Gallantry",
+              "live_odds": "20-1",
+              "finish": 4
+            },
+            {
+              "program": 10,
+              "name": "Grantchester",
+              "live_odds": "11-2",
+              "finish": 5
+            },
+            {
+              "program": 1,
+              "name": "Code of Arms",
+              "live_odds": "20-1",
+              "finish": 6
+            },
+            {
+              "program": 9,
+              "name": "Steel Trap",
+              "live_odds": "25-1",
+              "finish": 7
+            },
+            {
+              "program": 7,
+              "name": "Kotetsu",
+              "live_odds": "25-1",
+              "finish": 8
+            },
+            {
+              "program": 6,
+              "name": "Just Insight",
+              "live_odds": "14-1",
+              "finish": 9
+            },
+            {
+              "program": 5,
+              "name": "Elway",
+              "live_odds": "14-1",
+              "finish": 10
+            },
+            {
+              "program": 12,
+              "name": "Valigora",
+              "live_odds": "33-1",
+              "finish": 11
+            },
+            {
+              "program": 2,
+              "name": "Altar",
+              "live_odds": "12-1",
+              "finish": 12
+            }
+          ],
+          "track_condition": "Firm",
+          "winning_time": "1:36.85",
+          "win_payoff": "$6.44",
+          "place_payoff": "$3.66",
+          "show_payoff": "$3.18",
+          "age_restriction": "Two Year Old",
+          "winning_owner": "Mike G. Rutherford",
+          "winning_breeder": "Mike G. Rutherford"
+        },
+        {
+          "number": 5,
+          "name": "Allowance Optional Claiming",
+          "post_time": "2:57 PM ET",
+          "distance": "1 mile",
+          "surface": "Dirt",
+          "class": "Allowance Optional Claiming",
+          "purse": "$127,000",
+          "runners": [
+            {
+              "program": 8,
+              "name": "Cruisin in Harmony",
+              "trainer": "Harry E. Lynch",
+              "jockey": "Brody Martinez",
+              "live_odds": "25-1",
+              "finish": 1
+            },
+            {
+              "program": 11,
+              "name": "Psalm Beauty",
+              "jockey": "Tyler Gaffalione",
+              "live_odds": "5-4",
+              "finish": 2,
+              "note": "Favourite"
+            },
+            {
+              "program": 2,
+              "name": "High Speed Reed",
+              "jockey": "Jose L. Ortiz",
+              "live_odds": "9-4",
+              "finish": 3,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 7,
+              "name": "Revereign",
+              "live_odds": "12-1",
+              "finish": 4
+            },
+            {
+              "program": 10,
+              "name": "Shelley B",
+              "live_odds": "10-1",
+              "finish": 5
+            },
+            {
+              "program": 9,
+              "name": "Virabhadrasana",
+              "live_odds": "3-1",
+              "finish": 6
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:37.18",
+          "win_payoff": "$80.56",
+          "place_payoff": "$15.12",
+          "show_payoff": "$5.36",
+          "age_restriction": "Two Year Old",
+          "sex_restriction": "Fillies",
+          "winning_owner": "JW Racing Group LLC",
+          "winning_breeder": "Kim Nardelli & Rodney Nardelli",
+          "scratches": "First Laugh (PrivVet-Illness), Oh She Said Yes (Trainer), Betty Sue (Trainer), Don't Tell Mom (Trainer), Queens Ambition (PrivVet-Illness)"
+        },
+        {
+          "number": 6,
+          "name": "Maiden Special Weight",
+          "post_time": "3:26 PM ET",
+          "distance": "7 furlongs",
+          "surface": "Dirt",
+          "class": "Maiden Special Weight",
+          "purse": "$120,000",
+          "runners": [
+            {
+              "program": 3,
+              "name": "Extreme Candy",
+              "trainer": "Eddie Kenneally",
+              "jockey": "Mitchell Murrill",
+              "live_odds": "16-1",
+              "finish": 1
+            },
+            {
+              "program": 10,
+              "name": "Sonny's Style",
+              "jockey": "Brody Martinez",
+              "live_odds": "13-2",
+              "finish": 2
+            },
+            {
+              "program": 12,
+              "name": "Saveurequity",
+              "jockey": "Tyler Gaffalione",
+              "live_odds": "11-10",
+              "finish": 3,
+              "note": "Favourite"
+            },
+            {
+              "program": 7,
+              "name": "Honest Truth",
+              "live_odds": "15-2",
+              "finish": 4
+            },
+            {
+              "program": 6,
+              "name": "Hillbilly Kobe",
+              "live_odds": "14-1",
+              "finish": 5
+            },
+            {
+              "program": 5,
+              "name": "Now He's Gone",
+              "live_odds": "2-1",
+              "finish": 6,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 9,
+              "name": "Beck's Sam",
+              "live_odds": "40-1",
+              "finish": 7
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:23.96",
+          "win_payoff": "$35.26",
+          "place_payoff": "$12.78",
+          "show_payoff": "$5.38",
+          "age_restriction": "Two Year Old",
+          "winning_owner": "Twin Oaks Bloodstock and Blazing Forest Stable, LLC",
+          "winning_breeder": "Blazing Forest Stables",
+          "scratches": "Red Pack's Magic (RegVet-Unsound), Spirit Oro (RegVet-Unsound), Mein Schatz (Trainer), Greenwell (Trainer), Dismantle (RegVet-Unsound)"
+        },
+        {
+          "number": 7,
+          "name": "Allowance Optional Claiming",
+          "post_time": "3:55 PM ET",
+          "distance": "1 mile",
+          "surface": "Dirt",
+          "class": "Allowance Optional Claiming",
+          "purse": "$127,000",
+          "runners": [
+            {
+              "program": 9,
+              "name": "Lord Mischief",
+              "trainer": "Brad H. Cox",
+              "jockey": "Luis Saez",
+              "live_odds": "3-1",
+              "finish": 1,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 4,
+              "name": "Powerline",
+              "jockey": "Flavien Prat",
+              "live_odds": "3-10",
+              "finish": 2,
+              "note": "Favourite"
+            },
+            {
+              "program": 1,
+              "name": "Kingside",
+              "jockey": "Tyler Gaffalione",
+              "live_odds": "10-1",
+              "finish": 3
+            },
+            {
+              "program": 3,
+              "name": "Tigrado",
+              "live_odds": "40-1",
+              "finish": 4
+            },
+            {
+              "program": 2,
+              "name": "Walters Campaign",
+              "live_odds": "33-1",
+              "finish": 5
+            },
+            {
+              "program": 8,
+              "name": "Never a Doubt",
+              "live_odds": "25-1",
+              "finish": 6
+            },
+            {
+              "program": 6,
+              "name": "That's Fire",
+              "live_odds": "40-1",
+              "finish": 7
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:35.24",
+          "win_payoff": "$7.44",
+          "place_payoff": "$2.30",
+          "show_payoff": "$2.10",
+          "age_restriction": "Two Year Old",
+          "winning_owner": "Resolute Racing, Stonestreet Stables LLC and Anderson Stables, LLC",
+          "winning_breeder": "Stonestreet Thoroughbred Holdings LLC",
+          "scratches": "What's Your Name (Trainer), Fusta (Trainer), Chief of Change (PrivVet-Illness), Charging Force (Trainer), Excellent (Trainer)"
+        },
+        {
+          "number": 8,
+          "name": "Maiden Special Weight",
+          "post_time": "4:26 PM ET",
+          "distance": "1 1/16 miles",
+          "surface": "Turf",
+          "class": "Maiden Special Weight",
+          "purse": "$120,000",
+          "runners": [
+            {
+              "program": 5,
+              "name": "Free Verse",
+              "trainer": "Brad H. Cox",
+              "jockey": "Flavien Prat",
+              "live_odds": "1-5",
+              "finish": 1,
+              "note": "Favourite"
+            },
+            {
+              "program": 8,
+              "name": "Blame to Fame",
+              "jockey": "Axel Concepcion",
+              "live_odds": "40-1",
+              "finish": 2
+            },
+            {
+              "program": 9,
+              "name": "Gray Eminence",
+              "jockey": "Emmanuel Esquivel",
+              "live_odds": "9-1",
+              "finish": 3,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 10,
+              "name": "Love Line",
+              "live_odds": "16-1",
+              "finish": 4
+            },
+            {
+              "program": 3,
+              "name": "Speedbird",
+              "live_odds": "20-1",
+              "finish": 5
+            },
+            {
+              "program": 2,
+              "name": "Luangwa Valley",
+              "live_odds": "16-1",
+              "finish": 6
+            },
+            {
+              "program": 1,
+              "name": "Rosabella Gold",
+              "live_odds": "14-1",
+              "finish": 7
+            },
+            {
+              "program": 4,
+              "name": "Majestic Marie",
+              "live_odds": "33-1",
+              "finish": 8
+            },
+            {
+              "program": 11,
+              "name": "Nuccia",
+              "live_odds": "25-1",
+              "finish": 9
+            },
+            {
+              "program": 12,
+              "name": "She's All Kristi",
+              "live_odds": "50-1",
+              "finish": 10
+            }
+          ],
+          "track_condition": "Firm",
+          "winning_time": "1:43.74",
+          "win_payoff": "$2.66",
+          "place_payoff": "$2.30",
+          "show_payoff": "$2.10",
+          "age_restriction": "Two Year Old",
+          "sex_restriction": "Fillies",
+          "winning_owner": "Godolphin, LLC",
+          "winning_breeder": "Godolphin",
+          "scratches": "Just Fab (Trainer), Ms Candice (Re-entered), Bredkorn (Trainer), Just Dance (Re-entered), Jordan's Wish (Re-entered), Novo Mesto (Re-entered)"
+        },
+        {
+          "number": 9,
+          "name": "Fern Creek Stakes (Listed)",
+          "post_time": "4:56 PM ET",
+          "distance": "6 1/2 furlongs",
+          "surface": "Dirt",
+          "class": "Listed Stakes",
+          "purse": "$225,000",
+          "runners": [
+            {
+              "program": 5,
+              "name": "Joyful Flight",
+              "trainer": "Peter Eurton",
+              "jockey": "Jose L. Ortiz",
+              "live_odds": "2-1",
+              "finish": 1,
+              "note": "Favourite"
+            },
+            {
+              "program": 9,
+              "name": "Right in Time",
+              "jockey": "Junior Alvarado",
+              "live_odds": "15-2",
+              "finish": 2
+            },
+            {
+              "program": 3,
+              "name": "Appeals to Me",
+              "jockey": "Flavien Prat",
+              "live_odds": "11-4",
+              "finish": 3
+            },
+            {
+              "program": 6,
+              "name": "Stress Relief",
+              "live_odds": "5-2",
+              "finish": 4,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 1,
+              "name": "Forgive Me",
+              "live_odds": "14-1",
+              "finish": 5
+            },
+            {
+              "program": 7,
+              "name": "Glory Run",
+              "live_odds": "12-1",
+              "finish": 6
+            },
+            {
+              "program": 4,
+              "name": "Cafe Rose",
+              "live_odds": "40-1",
+              "finish": 7
+            },
+            {
+              "program": 2,
+              "name": "Elewene",
+              "live_odds": "16-1",
+              "finish": 8
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:16.63",
+          "win_payoff": "$5.34",
+          "place_payoff": "$3.64",
+          "show_payoff": "$2.70",
+          "age_restriction": "Two Year Old",
+          "sex_restriction": "Fillies",
+          "winning_owner": "C R K Stable LLC",
+          "winning_breeder": "Parks Investment Group, LLC",
+          "scratches": "Rescue Dawn (Stakes Scratch)"
+        },
+        {
+          "number": 10,
+          "name": "Fasig-Tipton Golden Rod Stakes (Grade 2)",
+          "post_time": "5:25 PM ET",
+          "distance": "1 1/16 miles",
+          "surface": "Dirt",
+          "class": "Grade 2 Stakes",
+          "purse": "$400,000",
+          "runners": [
+            {
+              "program": 1,
+              "name": "Spectacular Sam",
+              "trainer": "Robert Medina",
+              "jockey": "Luis Saez",
+              "live_odds": "5-1",
+              "finish": 1
+            },
+            {
+              "program": 6,
+              "name": "Stand by Me",
+              "jockey": "Flavien Prat",
+              "live_odds": "7-2",
+              "finish": 2
+            },
+            {
+              "program": 7,
+              "name": "Tiger Baby",
+              "jockey": "Emmanuel Esquivel",
+              "live_odds": "13-8",
+              "finish": 3,
+              "note": "Favourite"
+            },
+            {
+              "program": 8,
+              "name": "Wharfie",
+              "live_odds": "9-4",
+              "finish": 4,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 3,
+              "name": "Juana Margarita",
+              "live_odds": "16-1",
+              "finish": 5
+            },
+            {
+              "program": 2,
+              "name": "Dazzling",
+              "live_odds": "14-1",
+              "finish": 6
+            },
+            {
+              "program": 5,
+              "name": "Tulsi",
+              "live_odds": "40-1",
+              "finish": 7
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:44.01",
+          "win_payoff": "$10.96",
+          "place_payoff": "$5.14",
+          "show_payoff": "$3.22",
+          "age_restriction": "Two Year Old",
+          "sex_restriction": "Fillies",
+          "winning_owner": "Newtown Anner Stud Farm and Cres Ran LLC",
+          "winning_breeder": "Tony Holmes, Timothy C. Thornton & Michael Holmes",
+          "scratches": "Breezy (RegVet-Unsound)"
+        },
+        {
+          "number": 11,
+          "name": "Ed Brown S. - Black Type",
+          "post_time": "5:54 PM ET",
+          "distance": "6 1/2 furlongs",
+          "surface": "Dirt",
+          "class": "Stakes",
+          "purse": "$225,000",
+          "runners": [
+            {
+              "program": 3,
+              "name": "Grand Yaupon",
+              "trainer": "Steven M. Asmussen",
+              "jockey": "Keith J. Asmussen",
+              "live_odds": "25-1",
+              "finish": 1
+            },
+            {
+              "program": 4,
+              "name": "Chancery",
+              "jockey": "Axel Concepcion",
+              "live_odds": "11-2",
+              "finish": 2
+            },
+            {
+              "program": 7,
+              "name": "McCoy",
+              "jockey": "Jose L. Ortiz",
+              "live_odds": "5-2",
+              "finish": 3,
+              "note": "Joint 2nd favourite"
+            },
+            {
+              "program": 9,
+              "name": "Teacher",
+              "live_odds": "20-1",
+              "finish": 4
+            },
+            {
+              "program": 10,
+              "name": "Into Music",
+              "live_odds": "50-1",
+              "finish": 5
+            },
+            {
+              "program": 1,
+              "name": "Merit Badge",
+              "live_odds": "40-1",
+              "finish": 6
+            },
+            {
+              "program": 6,
+              "name": "Dormie",
+              "live_odds": "2-1",
+              "finish": 7,
+              "note": "Favourite"
+            },
+            {
+              "program": 5,
+              "name": "Booked",
+              "live_odds": "5-2",
+              "finish": 8,
+              "note": "Joint 2nd favourite"
+            },
+            {
+              "program": 11,
+              "name": "Title Worthy",
+              "live_odds": "16-1",
+              "finish": 9
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:17.36",
+          "win_payoff": "$88.94",
+          "place_payoff": "$19.20",
+          "show_payoff": "$7.92",
+          "age_restriction": "Two Year Old",
+          "winning_owner": "Estate of Mike McCarty",
+          "winning_breeder": "Thomas S. Hinkle, Henry L. Hinkle & Robert B. Kessinger",
+          "scratches": "Bearamour (Stakes Scratch), National Forest (Stakes Scratch)"
+        },
+        {
+          "number": 12,
+          "name": "Kentucky Jockey Club Stakes (Grade 2)",
+          "post_time": "6:25 PM ET",
+          "distance": "1 1/16 miles",
+          "surface": "Dirt",
+          "class": "Grade 2 Stakes",
+          "purse": "$400,000",
+          "runners": [
+            {
+              "program": 11,
+              "name": "Showa",
+              "trainer": "Wesley A. Ward",
+              "jockey": "Jose L. Ortiz",
+              "live_odds": "5-1",
+              "finish": 1
+            },
+            {
+              "program": 7,
+              "name": "Fools Rush In",
+              "jockey": "Flavien Prat",
+              "live_odds": "5-2",
+              "finish": 2,
+              "note": "2nd favourite"
+            },
+            {
+              "program": 9,
+              "name": "Real Goodbar",
+              "jockey": "Luis Saez",
+              "live_odds": "12-1",
+              "finish": 3
+            },
+            {
+              "program": 8,
+              "name": "Monnie",
+              "live_odds": "40-1",
+              "finish": 4
+            },
+            {
+              "program": 10,
+              "name": "Full Access",
+              "live_odds": "20-1",
+              "finish": 5
+            },
+            {
+              "program": 4,
+              "name": "Staunch",
+              "live_odds": "3-1",
+              "finish": 6
+            },
+            {
+              "program": 5,
+              "name": "Braums Run",
+              "live_odds": "25-1",
+              "finish": 7
+            },
+            {
+              "program": 2,
+              "name": "Coach Pope",
+              "live_odds": "2-1",
+              "finish": 8,
+              "note": "Favourite"
+            },
+            {
+              "program": 1,
+              "name": "Asap",
+              "live_odds": "33-1",
+              "finish": 9
+            },
+            {
+              "program": 3,
+              "name": "Start the Disco",
+              "live_odds": "50-1",
+              "finish": 10
+            }
+          ],
+          "track_condition": "Fast",
+          "winning_time": "1:44.39",
+          "win_payoff": "$10.84",
+          "place_payoff": "$6.56",
+          "show_payoff": "$4.08",
+          "age_restriction": "Two Year Old",
+          "winning_owner": "Asagi Stables, LLC",
+          "winning_breeder": "Fred W. Hertrich III",
+          "scratches": "Just for Pipa (Stakes Scratch)"
+        }
+      ]
+    }
+  }
+}

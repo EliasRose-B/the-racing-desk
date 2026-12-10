@@ -20,6 +20,10 @@ data/races/
 
 Copy each day from official sources (below).
 
+> **Adding a lot of days?** It's much easier to fill in the two spreadsheets in
+> `data/import/` and let `backend/import_races.py` write these files for you.
+> See [import/README.md](import/README.md).
+
 ## Where to get the information
 
 - **Entries** (runners, program numbers, jockeys, trainers, morning lines):
@@ -92,7 +96,8 @@ Only include the tracks you have data for. The dropdown shows whatever is here.
 
 | Field | Required? | Notes |
 |---|---|---|
-| `program`, `name`, `morning_line` | Yes | Morning lines are written like `5-2`. Even money is `1-1`. |
+| `program`, `name` | Yes | |
+| `morning_line` | No | Written like `5-2`. Even money is `1-1`. Leave out if your source has none. |
 | `live_odds` | No | For a past race, the **final odds** from the results chart. You can copy chart odds exactly as shown, like `3.40` (it means 3.40-1), or write `5-2` style. |
 | `finish` | No | `1` for the winner, `2` for second… Use `null` if unknown. |
 | `scratched` | No | `true` if the horse was withdrawn. Leave out `finish`. |
