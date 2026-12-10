@@ -1493,3 +1493,169 @@ body.panel-open {
     color: #f08a8a;
     font-weight: bold;
 }
+
+/* ===================================================== */
+/* PLANS & PRICING                                       */
+/* ===================================================== */
+
+.brand-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Links that look like the header buttons (PLAN badge, BACK TO DESK) */
+a.logout-button {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.plan-badge {
+    border-color: #a8c99d;
+    color: #a8c99d;
+}
+
+.plan-badge:hover {
+    background: #a8c99d;
+    color: #17151b;
+}
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    align-items: stretch;
+    margin-top: 30px;
+}
+
+.plan-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.plan-card:nth-child(1) { transform: rotate(-1.5deg); }
+.plan-card:nth-child(2) { transform: rotate(0.5deg); background: #f2e9d9; }
+.plan-card:nth-child(3) { transform: rotate(1.5deg); background: #e7dfc8; }
+
+.plan-card.highlight {
+    outline: 3px solid #79509b;
+    outline-offset: -3px;
+}
+
+.plan-card.current .paper-label {
+    color: #3f7a35;
+    border-color: #3f7a35;
+}
+
+.paper .plan-tagline {
+    margin-bottom: 18px;
+}
+
+.paper .plan-price {
+    margin-bottom: 20px;
+    color: #29221c;
+}
+
+.plan-price strong {
+    font-size: 34px;
+}
+
+.plan-price span {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #65594d;
+}
+
+.plan-features {
+    flex: 1;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.plan-features li {
+    position: relative;
+    padding: 8px 0 8px 24px;
+    border-top: 1px solid #d6c6aa;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #3d342b;
+}
+
+.plan-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 2px;
+    color: #79509b;
+    font-weight: bold;
+}
+
+.plan-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.plan-button:disabled {
+    background: #8a7c6c;
+    cursor: default;
+}
+
+.plan-message {
+    min-height: 1.4em;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #cfe7c6;
+}
+
+.plan-message.error {
+    color: #f5b3b3;
+}
+
+.pricing-footnote {
+    margin-top: 40px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #b8a894;
+}
+
+/* Upgrade note at the bottom of the calendar (plans without every race day) */
+.calendar-upgrade {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #d6c6aa;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #3d342b;
+}
+
+.calendar-upgrade[hidden] {
+    display: none;
+}
+
+.calendar-upgrade a,
+.setting-row a {
+    color: #79509b;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .plan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.login-plans-link {
+    margin-top: 18px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.login-plans-link a {
+    color: #79509b;
+    font-weight: bold;
+}

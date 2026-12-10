@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plans | The Racing Desk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <a href="/" class="brand brand-link">
+            <h1>The Racing Desk</h1>
+            <span>YOUR HORSE RACING RESEARCH DESK</span>
+        </a>
+
+        <div class="header-right">
+            <!-- pricing.js points this at the desk (signed in) or the sign-in page -->
+            <a href="/login" class="logout-button" id="pricing-back">SIGN IN</a>
+        </div>
+    </header>
+
+    <main class="desk-container pricing-page">
+
+        <div class="desk-heading">
+            <div>
+                <h2>Choose your plan</h2>
+                <p>Every plan includes Ami, horse profiles, odds and your notebook. Pick how much you'll use them.</p>
+            </div>
+            <span class="desk-date">PLANS &amp; PRICING</span>
+        </div>
+
+        <div class="demo-notice">
+            DEMO PRICING — NO PAYMENT IS TAKEN. CHOOSING A PLAN SWITCHES IT STRAIGHT AWAY.
+        </div>
+
+        <p class="plan-message" id="plan-message" role="status"></p>
+
+        <!-- pricing.js fills this in from /api/plans -->
+        <section class="plan-grid" id="plan-grid" aria-label="Plans"></section>
+
+        <p class="pricing-footnote">
+            Prices are monthly and shown for demonstration only. Ami's answers are research help,
+            not betting advice. Please gamble responsibly.
+        </p>
+
+    </main>
+
+    <script src="pricing.js"></script>
+
+</body>
+</html>

@@ -1,12 +1,13 @@
 """
 limits.py - How often people can ask Ami questions.
 
-Every question costs Claude tokens, so each account gets a per-minute and
-a per-day allowance, and the whole site gets a daily cap as a safety net
-(in case someone makes lots of accounts). Usage is saved in the database,
-so restarting the app doesn't reset anyone's allowance.
+Every question costs Claude tokens, so each account gets a per-minute
+allowance and a per-day allowance (which depends on their plan, see
+plans.py), and the whole site gets a daily cap as a safety net (in case
+someone makes lots of accounts). Usage is saved in the database, so
+restarting the app doesn't reset anyone's allowance.
 
-Change the numbers in .env (see .env.example) without touching code.
+Change the per-minute and site-wide numbers in .env (see .env.example).
 """
 
 import os
@@ -27,7 +28,6 @@ def _setting(name, default):
 
 
 PER_USER_PER_MINUTE = _setting("AMI_QUESTIONS_PER_MINUTE", 5)
-PER_USER_PER_DAY = _setting("AMI_QUESTIONS_PER_DAY", 50)
 SITE_PER_DAY = _setting("AMI_SITE_QUESTIONS_PER_DAY", 500)
 
 
@@ -51,9 +51,10 @@ def _wait_text(seconds):
     return f"{round(seconds / 3600)} hours"
 
 
-def use_question(user_id):
+def use_question(user_id, per_day, plan_name="your"):
     """
     Check the limits, and if there's room, count one question for this user.
+    per_day comes from the user's plan.
     Returns None when the question may go ahead, or a message saying why not.
     """
     now = time.time()
@@ -70,10 +71,11 @@ def use_question(user_id):
             "SELECT asked_at FROM ami_usage WHERE user_id = ? ORDER BY asked_at", (user_id,)
         )]
 
-        if len(mine) >= PER_USER_PER_DAY:
-            wait = mine[-PER_USER_PER_DAY] + DAY - now
-            return (f"You've reached today's limit of {PER_USER_PER_DAY} questions. "
-                    f"You can ask again in about {_wait_text(wait)}.")
+        if len(mine) >= per_day:
+            wait = mine[-per_day] + DAY - now
+            return (f"You've used all {per_day} of today's questions on the {plan_name} plan. "
+                    f"You can ask again in about {_wait_text(wait)}, "
+                    "or see the Plans page for more questions a day.")
 
         last_minute = [t for t in mine if t > now - MINUTE]
         if len(last_minute) >= PER_USER_PER_MINUTE:
@@ -85,11 +87,11 @@ def use_question(user_id):
     return None
 
 
-def remaining_today(user_id):
+def remaining_today(user_id, per_day):
     """How many questions this user has left today (for showing on the page)."""
     with users.get_db() as db:
         used = db.execute(
             "SELECT COUNT(*) FROM ami_usage WHERE user_id = ? AND asked_at >= ?",
             (user_id, time.time() - DAY)
         ).fetchone()[0]
-    return max(0, PER_USER_PER_DAY - used)
+    return max(0, per_day - used)

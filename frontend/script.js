@@ -28,6 +28,7 @@ async function loadUser() {
             questionsLeftToday = data.limits.questions_left_today;
             updateChatCount();
         }
+        showPlan(data.plan, data.limits);
         loadVoiceSetting(data.user.username);                  // ...and its own voice setting
 
         document.getElementById("desk-greeting").textContent = "Good day, " + name + ". Welcome to your desk.";
@@ -35,6 +36,16 @@ async function loadUser() {
     } catch (error) {
         /* apiFetch already sends us to the login page if needed */
     }
+}
+
+// The plan badge in the header and the "Your plan" row in Settings
+function showPlan(plan, limits) {
+    if (!plan || !limits) return;
+    document.getElementById("plan-badge").textContent = plan.name.toUpperCase() + " PLAN";
+    document.getElementById("plan-name").textContent = plan.name;
+    document.getElementById("plan-summary").textContent =
+        limits.questions_per_day.toLocaleString("en-US") + " questions to Ami a day, up to " +
+        limits.question_chars.toLocaleString("en-US") + " characters each. " + (limits.all_race_days ? "Every race day in the calendar." : "The latest race day only.");
 }
 
 document.getElementById("logout-button").addEventListener("click", async function () {
@@ -465,6 +476,7 @@ trackSelects().forEach(function (select) {
  */
 
 let raceDays = [];           // ["2026-05-01", "2026-05-02", ...]
+let lockedDays = 0;          // race days the user's plan doesn't include
 let currentDate = null;      // the day being shown, or null for undated demo data
 let calendarMonth = null;    // first day of the month the calendar shows
 
@@ -493,10 +505,18 @@ async function loadDays() {
         const data = await response.json();
         raceDays = data.days;
         currentDate = data.latest;
+        lockedDays = data.locked_days || 0;
     } catch (error) {
         raceDays = [];
         currentDate = null;
+        lockedDays = 0;
     }
+
+    // On plans without every race day, the calendar says how to see the rest
+    document.getElementById("calendar-upgrade").hidden = lockedDays === 0;
+    document.getElementById("calendar-upgrade-text").textContent =
+        "Your plan shows the latest race day. Pro and Premium unlock " + lockedDays +
+        (lockedDays === 1 ? " more day." : " more days.");
 
     const hasDays = raceDays.length > 0;
     document.querySelectorAll(".date-button").forEach(function (b) { b.hidden = !hasDays; });
@@ -775,7 +795,9 @@ function renderOdds() {
     // Shortest odds first = the favourite at the top; scratched horses at the bottom
     const sorted = race.runners.slice().sort(function (a, b) {
         if (a.scratched !== b.scratched) return a.scratched ? 1 : -1;
-        return parseOdds(bestOdds(a)).decimal - parseOdds(bestOdds(b)).decimal;
+        // A horse with no odds at all (no morning line or final odds) sorts last
+        const oa = parseOdds(bestOdds(a)), ob = parseOdds(bestOdds(b));
+        return (oa ? oa.decimal : Infinity) - (ob ? ob.decimal : Infinity);
     });
 
     let totalChance = 0;
@@ -789,7 +811,7 @@ function renderOdds() {
             nameCell.append(makeElement("span", "scr-tag", "SCR"));
             row.append(
                 makeElement("td", "program-cell", horse.program), nameCell,
-                makeElement("td", "", horse.morning_line),
+                makeElement("td", horse.morning_line ? "" : "muted", horse.morning_line || "—"),
                 makeElement("td", "muted", "—"), makeElement("td", "muted", "—"),
                 makeElement("td", "muted", "—"), makeElement("td", "finish-col muted", "—")
             );
@@ -798,18 +820,18 @@ function renderOdds() {
         }
 
         const o = parseOdds(bestOdds(horse));
-        totalChance += o.chance;
+        if (o) totalChance += o.chance;
 
-        if (index === 0) nameCell.append(makeElement("span", "fav-tag", "FAV"));
+        if (index === 0 && o) nameCell.append(makeElement("span", "fav-tag", "FAV"));
         if (horse.finish === 1) row.className = "winner-row";
 
         row.append(
             makeElement("td", "program-cell", horse.program),
             nameCell,
-            makeElement("td", "", horse.morning_line),
+            makeElement("td", horse.morning_line ? "" : "muted", horse.morning_line || "—"),
             makeElement("td", horse.live_odds ? "" : "muted", horse.live_odds || "—"),
-            makeElement("td", "", o.chance.toFixed(1) + "%"),
-            makeElement("td", "", "$" + o.pays.toFixed(2)),
+            makeElement("td", o ? "" : "muted", o ? o.chance.toFixed(1) + "%" : "—"),
+            makeElement("td", o ? "" : "muted", o ? "$" + o.pays.toFixed(2) : "—"),
             makeElement("td", "finish-col" + (horse.finish === 1 ? " winner-text" : ""),
                         horse.finish ? ordinal(horse.finish) : "—")
         );

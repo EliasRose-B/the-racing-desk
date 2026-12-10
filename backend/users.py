@@ -12,6 +12,8 @@ from pathlib import Path
 
 from werkzeug.security import generate_password_hash, check_password_hash
 
+import plans
+
 ROOT = Path(__file__).resolve().parent.parent
 DB_FILE = ROOT / "data" / "racing_desk.db"
 
@@ -37,6 +39,11 @@ def init_db():
                 created_at    TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
         """)
+
+        # Accounts made before plans existed get a plan column (and start on Free)
+        columns = [row["name"] for row in db.execute("PRAGMA table_info(users)")]
+        if "plan" not in columns:
+            db.execute(f"ALTER TABLE users ADD COLUMN plan TEXT NOT NULL DEFAULT '{plans.DEFAULT_PLAN}'")
 
 
 def create_user(username, display_name, password):
@@ -90,7 +97,17 @@ def get_user(user_id):
 
 def public(row):
     """The safe parts of a user to send to the browser (never the password hash)."""
-    return {"id": row["id"], "username": row["username"], "display_name": row["display_name"]}
+    plan = row["plan"] if row["plan"] in plans.PLANS else plans.DEFAULT_PLAN
+    return {"id": row["id"], "username": row["username"],
+            "display_name": row["display_name"], "plan": plan}
+
+
+def set_plan(user_id, plan_id):
+    """Move a user to another plan. DEMO: no payment is involved."""
+    if plan_id not in plans.PLANS:
+        raise ValueError(f"Unknown plan: {plan_id}")
+    with get_db() as db:
+        db.execute("UPDATE users SET plan = ? WHERE id = ?", (plan_id, user_id))
 
 
 # ---------------------------------------------------------------

@@ -20,6 +20,7 @@ load_dotenv(ROOT / ".env")
 
 from ami import Ami
 import limits
+import plans
 import racing_data
 import users
 
@@ -40,9 +41,8 @@ if PRODUCTION:
 # LIMITS ON QUESTIONS TO AMI
 # ---------------------------------------------------------------
 
-# The longest question a user can ask Ami. The chat box reads this
-# number from /api/me, so change it here only.
-MAX_QUESTION_CHARS = 500
+# How long a question can be depends on the user's plan (see plans.py).
+# The chat box reads the number from /api/me.
 
 # Ami's replies come back from the browser as conversation history.
 # They're never longer than this, so anything bigger has been tampered with.
@@ -52,9 +52,11 @@ MAX_REPLY_CHARS = 8000
 MAX_HISTORY_MESSAGES = 30
 
 
-def check_messages(messages):
+def check_messages(messages, max_question_chars):
     """
     Make sure the conversation from the browser is the right shape and size.
+    The new question must fit the user's plan; earlier ones just mustn't be
+    longer than any plan allows (so changing plan doesn't break a chat).
     Returns (messages_to_send, None) or (None, "error message").
     """
     if not isinstance(messages, list) or not messages:
@@ -66,13 +68,15 @@ def check_messages(messages):
         content = message.get("content")
         if not isinstance(content, str) or not content.strip():
             return None, "Messages can't be empty."
-        if message["role"] == "user" and len(content) > MAX_QUESTION_CHARS:
-            return None, f"Please keep questions to {MAX_QUESTION_CHARS} characters or fewer."
+        if message["role"] == "user" and len(content) > plans.LONGEST_QUESTION:
+            return None, f"Please keep questions to {max_question_chars} characters or fewer."
         if message["role"] == "assistant" and len(content) > MAX_REPLY_CHARS:
             return None, "That conversation looks too long. Please refresh the page and start again."
 
     if messages[-1]["role"] != "user":
         return None, "The last message should be your question."
+    if len(messages[-1]["content"]) > max_question_chars:
+        return None, f"Please keep questions to {max_question_chars} characters or fewer."
 
     # Keep only recent history, starting on a question (Claude expects that)
     recent = messages[-MAX_HISTORY_MESSAGES:]
@@ -146,6 +150,36 @@ def current_user():
     return users.get_user(user_id) if user_id else None
 
 
+def current_plan():
+    user = current_user()
+    return plans.get(user["plan"] if user else None)
+
+
+def allowed_day(date):
+    """
+    The race day this user may see. Plans with the full calendar get the day
+    they asked for; the others always get the latest day.
+    """
+    if current_plan()["all_race_days"]:
+        return racing_data.resolve_day(date)
+    return racing_data.resolve_day(None)
+
+
+def account_summary(user):
+    """What the desk needs to know about the signed-in user and their plan."""
+    plan = plans.get(user["plan"])
+    return {
+        "user": user,
+        "plan": {"id": user["plan"], "name": plan["name"], "price": plan["price"]},
+        "limits": {
+            "question_chars": plan["question_chars"],
+            "questions_per_day": plan["questions_per_day"],
+            "questions_left_today": limits.remaining_today(user["id"], plan["questions_per_day"]),
+            "all_race_days": plan["all_race_days"],
+        },
+    }
+
+
 def login_required(view):
     """Put @login_required on any API route that needs a signed-in user."""
     @wraps(view)
@@ -161,7 +195,7 @@ def login_required(view):
 # ---------------------------------------------------------------
 
 # Files anyone can load, even before signing in
-PUBLIC_FILES = {"login.html", "login.js", "style.css"}
+PUBLIC_FILES = {"login.html", "login.js", "pricing.html", "pricing.js", "style.css"}
 
 
 @app.route("/")
@@ -169,6 +203,12 @@ def home():
     if not current_user():
         return redirect("/login")
     return send_from_directory(FRONTEND, "index.html")
+
+
+# Anyone can see the plans, signed in or not
+@app.route("/pricing")
+def pricing_page():
+    return send_from_directory(FRONTEND, "pricing.html")
 
 
 @app.route("/login")
@@ -255,14 +295,35 @@ def logout():
 @app.route("/api/me", methods=["GET"])
 @login_required
 def me():
+    return jsonify(account_summary(current_user()))
+
+
+# ---------------------------------------------------------------
+# PLANS API (DEMO: switching plan takes no payment)
+# ---------------------------------------------------------------
+
+# Every plan, for the pricing page. Also says which one you're on, if signed in.
+@app.route("/api/plans", methods=["GET"])
+def list_plans():
     user = current_user()
     return jsonify({
-        "user": user,
-        "limits": {
-            "question_chars": MAX_QUESTION_CHARS,
-            "questions_left_today": limits.remaining_today(user["id"])
-        }
+        "plans": plans.public_list(),
+        "current": user["plan"] if user else None,
+        "demo": True,
     })
+
+
+# Switch the signed-in user to another plan
+@app.route("/api/plan", methods=["POST"])
+@login_required
+def choose_plan():
+    data = request.get_json(silent=True) or {}
+    plan_id = data.get("plan")
+    if plan_id not in plans.PLANS:
+        return jsonify({"error": "That plan doesn't exist."}), 400
+
+    users.set_plan(session["user_id"], plan_id)
+    return jsonify(account_summary(current_user()))
 
 
 # ---------------------------------------------------------------
@@ -284,14 +345,19 @@ def health():
 @login_required
 def days():
     all_days = racing_data.list_days()
-    return jsonify({"days": all_days, "latest": all_days[-1] if all_days else None})
+    latest = all_days[-1] if all_days else None
+
+    # Plans without the full calendar only see the latest day
+    if current_plan()["all_race_days"] or not all_days:
+        return jsonify({"days": all_days, "latest": latest, "locked_days": 0})
+    return jsonify({"days": [latest], "latest": latest, "locked_days": len(all_days) - 1})
 
 
 # Racecourses running on a day, for the dropdown
 @app.route("/api/tracks", methods=["GET"])
 @login_required
 def tracks():
-    date = racing_data.resolve_day(request.args.get("date"))
+    date = allowed_day(request.args.get("date"))
     return jsonify({"date": date, "tracks": racing_data.list_tracks(date)})
 
 
@@ -300,7 +366,7 @@ def tracks():
 @login_required
 def racecard():
     track = request.args.get("track", "belmont")
-    card = racing_data.get_racecard(track, request.args.get("date"))
+    card = racing_data.get_racecard(track, allowed_day(request.args.get("date")))
 
     if card is None:
         return jsonify({"error": "No racecard found for that track."}), 404
@@ -313,14 +379,15 @@ def racecard():
 @login_required
 def chat():
     data = request.get_json(silent=True) or {}
-    messages, error = check_messages(data.get("messages"))
+    plan = current_plan()
+    messages, error = check_messages(data.get("messages"), plan["question_chars"])
 
     if error:
         return jsonify({"error": error}), 400
 
-    # Count this question against the user's allowance (and the site's)
+    # Count this question against the user's daily allowance (and the site's)
     user_id = session["user_id"]
-    refused = limits.use_question(user_id)
+    refused = limits.use_question(user_id, plan["questions_per_day"], plan["name"])
     if refused:
         return jsonify({"error": refused}), 429
 
@@ -328,7 +395,7 @@ def chat():
     racecard_text = None
     track = data.get("track")
     if track:
-        card = racing_data.get_racecard(track, data.get("date"))
+        card = racing_data.get_racecard(track, allowed_day(data.get("date")))
         racecard_text = racing_data.racecard_for_ami(card, data.get("race"))
 
     try:
@@ -337,7 +404,7 @@ def chat():
 
         return jsonify({
             "response": reply,
-            "questions_left_today": limits.remaining_today(user_id)
+            "questions_left_today": limits.remaining_today(user_id, plan["questions_per_day"])
         })
 
     except Exception as error:

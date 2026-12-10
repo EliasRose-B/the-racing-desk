@@ -18,6 +18,7 @@
         <div class="header-right">
             <span class="status">● DESK ONLINE</span>
             <span class="signed-in-as" id="signed-in-as"></span>
+            <a href="/pricing" class="logout-button plan-badge" id="plan-badge" title="See plans">PLANS</a>
             <button type="button" class="logout-button" data-open="settings-view">SETTINGS</button>
             <button type="button" class="logout-button" id="logout-button">SIGN OUT</button>
         </div>
@@ -220,9 +221,17 @@
                 <div>
                     <span class="paper-label">YOUR DESK</span>
                     <h2>Settings</h2>
-                    <p>Saved for your account in this browser.</p>
+                    <p>Your plan, and preferences saved in this browser.</p>
                 </div>
                 <button type="button" class="panel-close" data-close aria-label="Close">✕</button>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <h3>Your plan: <span id="plan-name">…</span></h3>
+                    <p id="plan-summary">Loading your plan…</p>
+                </div>
+                <a href="/pricing">See plans →</a>
             </div>
 
             <div class="setting-row">
@@ -288,6 +297,10 @@
         </div>
         <div class="calendar-grid" id="calendar-grid"></div>
         <p class="calendar-key"><span class="calendar-dot"></span> Race days with data</p>
+        <p class="calendar-upgrade" id="calendar-upgrade" hidden>
+            <span id="calendar-upgrade-text"></span>
+            <a href="/pricing">See plans →</a>
+        </p>
     </div>
 
     <script src="script.js"></script>
