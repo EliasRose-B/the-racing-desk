@@ -48,7 +48,7 @@ class Ami:
 
         self.model = os.getenv(
             "ANTHROPIC_MODEL",
-            "claude-sonnet-4-5"
+            "claude-sonnet-5-5"
         )
 
     def chat(self, messages, racecard=None):
@@ -69,12 +69,22 @@ class Ami:
                 + racecard
             )
 
-        response = self.client.messages.create(
+        response = self.client.beta.messages.create(
             model=self.model,
-            max_tokens=800,
+            # Room for the model's brief thinking plus a full answer
+            max_tokens=2000,
+            # Chat answers don't need deep reasoning; low effort keeps them quick and cheap
+            output_config={"effort": "low"},
+            # If the model declines a question, the API retries it on a suitable model
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
             system=system,
             messages=messages
         )
+
+        if response.stop_reason == "refusal":
+            return ("Sorry, I can't help with that one. Try asking me about the races, "
+                    "horses or odds on your desk.")
 
         return "".join(
             block.text
