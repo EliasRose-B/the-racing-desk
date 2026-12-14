@@ -668,6 +668,15 @@
             {
               "program": 2,
               "name": "Kintrigue",
+              "age": 3,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Mckinzie",
+              "dam": "Reinforced",
+              "damsire": "Tonalist",
+              "breeder": "Pin Oak Stud LLC",
+              "bred": "USA",
+              "foaled": "2023",
               "finish": 5
             }
           ],

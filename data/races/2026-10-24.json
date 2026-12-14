@@ -17,6 +17,15 @@
             {
               "program": 6,
               "name": "Bella Knows",
+              "age": 3,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Kantharos",
+              "dam": "Bellamy Knows",
+              "damsire": "Bellamy Road",
+              "breeder": "Peter Sheppell and Royer Family Stables",
+              "bred": "USA",
+              "foaled": "2023",
               "trainer": "Brad H. Cox",
               "jockey": "Manuel Franco",
               "finish": 1
@@ -86,6 +95,15 @@
             {
               "program": 3,
               "name": "Cash Burn",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Dark Bay or Brown",
+              "sire": "Nyquist",
+              "dam": "Three Hawk",
+              "damsire": "Violence",
+              "breeder": "Ned Williams, Mike Matese / Jack Murray",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Chad C. Brown",
               "jockey": "Flavien Prat",
               "finish": 1
@@ -135,6 +153,15 @@
             {
               "program": 3,
               "name": "Munnings Express",
+              "age": 4,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Munnings",
+              "dam": "Freudie Anne",
+              "damsire": "Freud",
+              "breeder": "Fergus Galvin, Marc Detampel, Jayne Johnson / Adrian Wallace",
+              "bred": "USA",
+              "foaled": "2022",
               "trainer": "Linda Rice",
               "jockey": "Manuel Franco",
               "finish": 1
@@ -154,6 +181,15 @@
             {
               "program": 6,
               "name": "Kay Cup",
+              "age": 4,
+              "sex": "Filly",
+              "colour": "Dark Bay or Brown",
+              "sire": "Instagrand",
+              "dam": "Gypsy Jo",
+              "damsire": "Lemon Drop Kid",
+              "breeder": "Caperlane Farm",
+              "bred": "USA",
+              "foaled": "2022",
               "finish": 4
             },
             {
@@ -239,6 +275,15 @@
             {
               "program": 1,
               "name": "Sounds Like a Plan",
+              "age": 4,
+              "sex": "Gelding",
+              "colour": "Bay",
+              "sire": "Twirling Candy",
+              "dam": "Court Dress",
+              "damsire": "Speightstown",
+              "breeder": "Wildwood Farm",
+              "bred": "USA",
+              "foaled": "2022",
               "trainer": "Horacio De Paz",
               "jockey": "Ricardo Santana, Jr.",
               "finish": 1
@@ -292,6 +337,15 @@
             {
               "program": 3,
               "name": "Shoot It True",
+              "age": 4,
+              "sex": "Mare",
+              "colour": "Dark Bay or Brown",
+              "sire": "Munnings",
+              "dam": "To The Moon Alice",
+              "damsire": "Malibu Moon",
+              "breeder": "Old Tavern Farm",
+              "bred": "USA",
+              "foaled": "2022",
               "trainer": "Wesley A. Ward",
               "jockey": "Antonio Fresu",
               "finish": 1
@@ -357,6 +411,15 @@
             {
               "program": 1,
               "name": "Scramjet",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Uncle Mo",
+              "dam": "Dorothy's Aurora",
+              "damsire": "Simon Pure",
+              "breeder": "Stephen J. Barberino, Jr. Accumulation Trust",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Linda Rice",
               "jockey": "Kendrick Carmouche",
               "finish": 1
@@ -420,6 +483,15 @@
             {
               "program": 9,
               "name": "Sculcos Folly",
+              "age": 3,
+              "sex": "Colt",
+              "colour": "Dark Bay or Brown",
+              "sire": "Redesdale",
+              "dam": "Cool Johanna",
+              "damsire": "Johannesburg",
+              "breeder": "Lannister Holdings",
+              "bred": "USA",
+              "foaled": "2023",
               "trainer": "Richard E. Dutrow, Jr.",
               "jockey": "Flavien Prat",
               "finish": 1
@@ -484,6 +556,15 @@
             {
               "program": 8,
               "name": "Senbei",
+              "age": 7,
+              "sex": "Gelding",
+              "colour": "Chestnut",
+              "sire": "Candy Ride (ARG)",
+              "dam": "Sweet Aloha",
+              "damsire": "Western Cat",
+              "breeder": "Dr. Jerry Bilinski",
+              "bred": "USA",
+              "foaled": "2019",
               "trainer": "Miguel Clement",
               "jockey": "Flavien Prat",
               "finish": 1

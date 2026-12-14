@@ -725,6 +725,17 @@ function renderRaceTabs() {
 
 /* ---------- 5. HORSE PROFILES ---------- */
 
+// "Kentucky · foaled Mar 28, 2024", "USA · foaled 2022", or null when we know neither
+function bredText(horse) {
+    let foaled = horse.foaled ? String(horse.foaled) : "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(foaled)) {
+        foaled = new Date(foaled + "T00:00:00Z").toLocaleDateString("en-US",
+            { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    }
+    const parts = [horse.bred, foaled ? "foaled " + foaled : ""].filter(Boolean);
+    return parts.length ? parts.join(" · ") : null;
+}
+
 function renderHorses() {
     const race = currentCard.races[currentRace];
     const list = document.getElementById("horse-list");
@@ -751,7 +762,11 @@ function renderHorses() {
         const facts = makeElement("dl", "horse-facts");
         [
             ["Colour", horse.colour],
-            ["Pedigree", horse.sire && horse.dam ? horse.sire + " × " + horse.dam : null],
+            ["Sire", horse.sire],
+            ["Dam", horse.dam],
+            ["Dam's sire", horse.damsire],
+            ["Bred", bredText(horse)],
+            ["Breeder", horse.breeder],
             ["Trainer", horse.trainer],
             ["Jockey", horse.jockey],
             ["Morning line", horse.morning_line],

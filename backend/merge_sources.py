@@ -10,6 +10,9 @@ Sources (in data/sources/):
         charts). Where it has a value it wins over the base. Races only in the
         workbook are added. Replace this file with a newer version whenever you
         add more races, then run this script again.
+    race_cards.xlsx, sheet "Pedigrees" (optional)
+        One row per horse: foaled, bred, sex, colour, sire, dam, damsire, breeder.
+        Filled into every race that horse ran in, from either source.
 
 Rule: a race that appears in the race cards is built from the race cards alone,
 except each horse's odds (final odds and favourite tag), which come from At The
@@ -42,8 +45,15 @@ RACE_COLUMNS = ["date", "track", "race_number", "race_name", "post_time", "dista
                 "show_payoff", "age_restriction", "sex_restriction", "winning_owner",
                 "winning_breeder", "scratches"]
 RUNNER_COLUMNS = ["date", "track", "race_number", "program", "horse", "age", "sex", "colour",
-                  "sire", "dam", "trainer", "jockey", "form", "morning_line", "final_odds",
-                  "finish", "scratched", "note"]
+                  "sire", "dam", "damsire", "breeder", "bred", "foaled", "trainer", "jockey", "form",
+                  "morning_line", "final_odds", "finish", "scratched", "note"]
+
+# Pedigree sheet codes -> words shown on the site
+SEX_NAMES = {"F": "Filly", "C": "Colt", "G": "Gelding", "M": "Mare", "H": "Horse", "R": "Ridgling"}
+COLOUR_NAMES = {"b": "Bay", "dkb/br": "Dark Bay or Brown", "ch": "Chestnut", "gr/ro": "Grey or Roan",
+                "blk": "Black", "ro": "Roan", "gr": "Grey", "br": "Brown"}
+BRED_NAMES = {"KY": "Kentucky", "USA": "USA", "IRE": "Ireland", "GB": "Great Britain", "FR": "France",
+              "CA": "California", "FL": "Florida", "NY": "New York", "ON": "Ontario", "JPN": "Japan"}
 
 TRACK_IDS = {"churchill downs": "churchill-downs", "belmont park": "belmont", "belmont": "belmont",
              "santa anita": "santa-anita", "santa anita park": "santa-anita"}
@@ -116,6 +126,70 @@ def read_race_cards():
         if row.get("Date"):
             rows.append(row)
     return rows
+
+
+def tidy_name(value):
+    """'NOBLE FREUD (USA)' -> 'Noble Freud'; 'GALILEO (IRE)' -> 'Galileo (IRE)'. Mixed case is kept."""
+    name = text(value)
+    name = re.sub(r"\s*\(USA\)\s*$", "", name)          # US horses: the suffix is implied
+    match = re.match(r"^(.*?)(\s*\([A-Z]{2,3}\))?$", name)
+    base, suffix = match.group(1), match.group(2) or ""
+    if base.isupper():
+        words = []
+        for w in base.split():
+            w = w[:1] + w[1:].lower()
+            if w[1:2] == "'":                                  # O'Reilly, D'Arcy (but not Unbridled's)
+                w = w[:2] + w[2:3].upper() + w[3:]
+            words.append(w)
+        base = " ".join(words)
+    return base + suffix
+
+
+def read_pedigrees():
+    """{normalised horse name: pedigree fields} from the optional "Pedigrees" sheet."""
+    from openpyxl import load_workbook
+    book = load_workbook(RACE_CARDS, data_only=True)
+    if "Pedigrees" not in book.sheetnames:
+        return {}
+    sheet = book["Pedigrees"]
+    header = [text(c.value) for c in sheet[1]]
+    pedigrees = {}
+    for cells in sheet.iter_rows(min_row=2, values_only=True):
+        row = dict(zip(header, cells))
+        if not text(row.get("Horse")) or not text(row.get("Sire")):
+            continue                                      # "Not found" rows have no pedigree
+        foaled = row.get("Foaled")
+        info = {
+            "foal_year": foaled.year if hasattr(foaled, "year") else int(foaled) if text(foaled).isdigit() else None,
+            "foaled": foaled.date().isoformat() if hasattr(foaled, "date") else text(foaled),
+            "bred": BRED_NAMES.get(text(row.get("Bred")).upper(), text(row.get("Bred"))),
+            "sex": SEX_NAMES.get(text(row.get("Sex")).upper(), text(row.get("Sex"))),
+            "colour": COLOUR_NAMES.get(re.sub(r"\s", "", text(row.get("Color")).lower()), text(row.get("Color"))),
+            "sire": tidy_name(row.get("Sire")),
+            "dam": tidy_name(row.get("Dam")),
+            "damsire": tidy_name(row.get("Damsire")),
+            "breeder": text(row.get("Breeder")),
+        }
+        pedigrees[norm(row["Horse"])] = info
+    return pedigrees
+
+
+def add_pedigrees(runners, pedigrees):
+    """Fill pedigree fields into every race a horse ran in. Values already there are kept."""
+    matched = set()
+    for field in runners.values():
+        for runner in field:
+            info = pedigrees.get(norm(runner.get("horse")))
+            if not info:
+                continue
+            matched.add(norm(runner["horse"]))
+            if info["foal_year"] and not runner.get("age"):
+                # Thoroughbreds all turn a year older on January 1
+                runner["age"] = str(int(runner["date"][:4]) - info["foal_year"])
+            for key in ("sex", "colour", "sire", "dam", "damsire", "breeder", "bred", "foaled"):
+                if info[key] and not runner.get(key):
+                    runner[key] = info[key]
+    return matched
 
 
 def parse_list(value):
@@ -237,6 +311,8 @@ def main():
     cards = read_race_cards() if RACE_CARDS.exists() else []
     for card in cards:
         merge_card(card, races, runners)
+    pedigrees = read_pedigrees() if RACE_CARDS.exists() else {}
+    matched = add_pedigrees(runners, pedigrees)
 
     keys = sorted(races)
     write_csv(IMPORT_DIR / "races.csv", RACE_COLUMNS, [races[k] for k in keys])
@@ -249,6 +325,8 @@ def main():
         horse_rows += sorted(runners[k], key=sort_key)
     write_csv(IMPORT_DIR / "runners.csv", RUNNER_COLUMNS, horse_rows)
     print(f"Merged {len(cards)} race card row(s) into {len(keys)} races and {len(horse_rows)} horses.")
+    if pedigrees:
+        print(f"Pedigrees: {len(matched)} of {len(pedigrees)} horses in the Pedigrees sheet matched a runner.")
     print("Now run backend\\import_races.py to write the race day files.")
 
 

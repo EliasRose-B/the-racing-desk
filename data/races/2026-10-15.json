@@ -417,6 +417,15 @@
             {
               "program": 1,
               "name": "Max Money",
+              "age": 3,
+              "sex": "Colt",
+              "colour": "Grey or Roan",
+              "sire": "Maxfield",
+              "dam": "Back Roads",
+              "damsire": "Liam's Map",
+              "breeder": "Spruce Lane Farm, William R. Conley Jr. Thoroughbreds & Morgan's Ford Farm",
+              "bred": "USA",
+              "foaled": "2023",
               "finish": 7
             }
           ],
@@ -460,6 +469,15 @@
             {
               "program": 1,
               "name": "Avalon Beach",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Dark Bay or Brown",
+              "sire": "Omaha Beach",
+              "dam": "Chelsea Road (CAN)",
+              "damsire": "Speightstown",
+              "breeder": "St Simon Place LLC and Scott Stephens",
+              "bred": "USA",
+              "foaled": "2024",
               "finish": 4
             },
             {

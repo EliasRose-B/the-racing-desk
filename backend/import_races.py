@@ -49,7 +49,8 @@ RACE_COLUMNS = ["date", "track", "race_number", "race_name", "post_time",
 RACE_OPTIONAL = ["track_condition", "winning_time", "win_payoff", "place_payoff", "show_payoff",
                  "age_restriction", "sex_restriction", "winning_owner", "winning_breeder", "scratches"]
 RUNNER_REQUIRED = ["date", "track", "race_number", "program", "horse", "morning_line"]  # morning_line column must exist, but may be blank
-RUNNER_OPTIONAL = ["age", "sex", "colour", "sire", "dam", "trainer", "jockey",
+RUNNER_OPTIONAL = ["age", "sex", "colour", "sire", "dam", "damsire", "breeder", "bred", "foaled",
+                   "trainer", "jockey",
                    "form", "final_odds", "finish", "scratched", "note"]
 
 DATE_ISO = re.compile(r"^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$")      # 2026-11-01 or 2026/11/01
@@ -230,7 +231,8 @@ def build_days(races_rows, runner_rows, problems):
                 value = parse_int(row[column], "runners.csv", r, column, problems)
                 if value is not None:
                     horse_data[column] = value
-        for column in ["sex", "colour", "sire", "dam", "trainer", "jockey", "form"]:
+        for column in ["sex", "colour", "sire", "dam", "damsire", "breeder", "bred", "foaled",
+                       "trainer", "jockey", "form"]:
             if row.get(column):
                 horse_data[column] = row[column]
         if morning:

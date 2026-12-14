@@ -155,6 +155,15 @@
             {
               "program": 5,
               "name": "Lolimo",
+              "age": 3,
+              "sex": "Gelding",
+              "colour": "Grey or Roan",
+              "sire": "Yaupon",
+              "dam": "Fiftyplustip",
+              "damsire": "The Factor",
+              "breeder": "Saratoga Glen Farm LLC",
+              "bred": "USA",
+              "foaled": "2023",
               "finish": 6
             },
             {

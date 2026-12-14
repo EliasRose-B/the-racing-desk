@@ -553,6 +553,15 @@
             {
               "program": 4,
               "name": "Quentin B",
+              "age": 3,
+              "sex": "Colt",
+              "colour": "Chestnut",
+              "sire": "Promises Fulfilled",
+              "dam": "Eloweasel",
+              "damsire": "City Zip",
+              "breeder": "Baron Thoroughbreds LLC",
+              "bred": "USA",
+              "foaled": "2023",
               "trainer": "Dale L. Romans",
               "jockey": "Gerardo Corrales",
               "finish": 1
@@ -606,6 +615,15 @@
             {
               "program": 6,
               "name": "Taqdeer",
+              "age": 4,
+              "sex": "Filly",
+              "colour": "Chestnut",
+              "sire": "Tamarkuz",
+              "dam": "Sabooh",
+              "damsire": "A.p. Indy",
+              "breeder": "Shadwell Farm, LLC",
+              "bred": "USA",
+              "foaled": "2022",
               "trainer": "David Jacobson",
               "jockey": "Tyler Gaffalione",
               "finish": 1
@@ -613,6 +631,15 @@
             {
               "program": 5,
               "name": "Spencerian",
+              "age": 6,
+              "sex": "Mare",
+              "colour": "Dark Bay or Brown",
+              "sire": "Irish War Cry",
+              "dam": "Cursive",
+              "damsire": "Straight Talking",
+              "breeder": "Franklin G Smith Sr",
+              "bred": "USA",
+              "foaled": "2020",
               "jockey": "Ben Curtis",
               "finish": 2
             },
@@ -656,6 +683,15 @@
             {
               "program": 4,
               "name": "Nessy",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Nashville",
+              "dam": "Gomogotcha",
+              "damsire": "Medaglia D'Oro",
+              "breeder": "Bridlewood Farm",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Nestor R. Rivera",
               "jockey": "Gerardo Corrales",
               "finish": 1
@@ -715,6 +751,15 @@
             {
               "program": 2,
               "name": "Watershed Moment",
+              "age": 4,
+              "sex": "Mare",
+              "colour": "Dark Bay or Brown",
+              "sire": "Omaha Beach",
+              "dam": "Tiz Briska",
+              "damsire": "Tiznow",
+              "breeder": "William Humphries / Altair Farms LLC",
+              "bred": "USA",
+              "foaled": "2022",
               "trainer": "Robert Medina",
               "jockey": "Rafael Bejarano",
               "finish": 1
@@ -744,6 +789,15 @@
             {
               "program": 6,
               "name": "Bamtwentyklater",
+              "age": 4,
+              "sex": "Mare",
+              "colour": "Bay",
+              "sire": "Tiz The Law",
+              "dam": "Youvegottopaytopla",
+              "damsire": "Giants Causeway",
+              "breeder": "Black Ridge Stables LLC",
+              "bred": "USA",
+              "foaled": "2022",
               "finish": 6
             },
             {
@@ -774,6 +828,15 @@
             {
               "program": 7,
               "name": "Texas Dandelion",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Chestnut",
+              "sire": "Halladay",
+              "dam": "Cool Talking",
+              "damsire": "Danzing Candy",
+              "breeder": "Jim Tilton",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Joe Sharp",
               "jockey": "Yomar Ortiz, Jr.",
               "finish": 1
@@ -844,6 +907,15 @@
             {
               "program": 3,
               "name": "Onehotmess",
+              "age": 4,
+              "sex": "Mare",
+              "colour": "Chestnut",
+              "sire": "English Channel",
+              "dam": "Kitten's Point",
+              "damsire": "Kitten's Joy",
+              "breeder": "George Strawbridge Jr",
+              "bred": "USA",
+              "foaled": "2022",
               "trainer": "Kevin Attard",
               "jockey": "Junior Alvarado",
               "finish": 1
@@ -903,6 +975,15 @@
             {
               "program": 2,
               "name": "White Whale",
+              "age": 4,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Hightail",
+              "dam": "Elusive Diva",
+              "damsire": "Elusive Quality",
+              "breeder": "Calumet Farm",
+              "bred": "USA",
+              "foaled": "2022",
               "trainer": "W. Bret Calhoun",
               "jockey": "Brian Joseph Hernandez, Jr.",
               "finish": 1
@@ -927,6 +1008,15 @@
             {
               "program": 8,
               "name": "Dr Fenn",
+              "age": 3,
+              "sex": "Gelding",
+              "colour": "Grey or Roan",
+              "sire": "Cupid",
+              "dam": "Goncharova",
+              "damsire": "Street Sense",
+              "breeder": "Oak Lodge Bloodstock",
+              "bred": "USA",
+              "foaled": "2023",
               "finish": 5
             },
             {
@@ -962,6 +1052,15 @@
             {
               "program": 12,
               "name": "Positano John",
+              "age": 3,
+              "sex": "Colt",
+              "colour": "Chestnut",
+              "sire": "Liam's Map",
+              "dam": "Hot Novel",
+              "damsire": "Bernardini",
+              "breeder": "Slam Dunk Racing / Blackchip Holdings, LLC",
+              "bred": "USA",
+              "foaled": "2023",
               "trainer": "Philip A. Bauer",
               "jockey": "Axel Concepcion",
               "finish": 1
@@ -981,6 +1080,15 @@
             {
               "program": 7,
               "name": "Mojacar",
+              "age": 3,
+              "sex": "Colt",
+              "colour": "Grey or Roan",
+              "sire": "Essential Quality",
+              "dam": "Spanish Star",
+              "damsire": "Blame",
+              "breeder": "Glider-Schwarz Farms LLC",
+              "bred": "USA",
+              "foaled": "2023",
               "finish": 4
             },
             {
@@ -1036,6 +1144,15 @@
             {
               "program": 3,
               "name": "Social Belle",
+              "age": 4,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Laoban",
+              "dam": "A Jealous Woman",
+              "damsire": "Muqtarib",
+              "breeder": "Donald Ladd, Richard Reid, Joe Bowley & Arvydas Cieminis",
+              "bred": "USA",
+              "foaled": "2022",
               "trainer": "Paulo H. Lobo",
               "jockey": "Walter A. Rodriguez",
               "finish": 1
@@ -1096,6 +1213,15 @@
             {
               "program": 9,
               "name": "King of Heat",
+              "age": 3,
+              "sex": "Gelding",
+              "colour": "Chestnut",
+              "sire": "American Pharoah",
+              "dam": "Tepin Thru Life (IRE)",
+              "damsire": "Curlin",
+              "breeder": "Orpendale/Chelston/Wynatt",
+              "bred": "USA",
+              "foaled": "2023",
               "trainer": "J. Keith Desormeaux",
               "jockey": "James Graham",
               "finish": 1

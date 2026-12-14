@@ -36,6 +36,15 @@
             {
               "program": 1,
               "name": "Cozy Curlin Kitten",
+              "age": 5,
+              "sex": "Filly",
+              "colour": "Dark Bay or Brown",
+              "sire": "Vino Rosso",
+              "dam": "Kitten's Catch (CAN)",
+              "damsire": "Kitten's Joy",
+              "breeder": "Sandra Sexton & Silver Fern Farm",
+              "bred": "USA",
+              "foaled": "2021",
               "finish": 4
             },
             {
@@ -611,6 +620,15 @@
             {
               "program": 5,
               "name": "Broadway Girl",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Justify",
+              "dam": "Alberobello",
+              "damsire": "Bernardini",
+              "breeder": "CHC Inc.",
+              "bred": "Kentucky",
+              "foaled": "2024-04-03",
               "trainer": "Brad H. Cox",
               "jockey": "Tyler Gaffalione",
               "finish": 1
@@ -650,6 +668,15 @@
             {
               "program": 6,
               "name": "Maddie Josephine",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Independence Hall",
+              "dam": "Grand Cru Cruzian",
+              "damsire": "Forestry",
+              "breeder": "Israel A Romo & Jaime Mucino",
+              "bred": "Kentucky",
+              "foaled": "2024-03-28",
               "finish": 8
             }
           ],
@@ -675,6 +702,15 @@
             {
               "program": 6,
               "name": "Notgonnacatchher",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Dark Bay or Brown",
+              "sire": "Not This Time",
+              "dam": "Duchess of Dubai (IRE)",
+              "damsire": "Sea The Stars (IRE)",
+              "breeder": "William K. Werner",
+              "bred": "Kentucky",
+              "foaled": "2024-04-09",
               "trainer": "Brian A. Lynch",
               "jockey": "Luis Saez",
               "finish": 1
@@ -682,6 +718,15 @@
             {
               "program": 11,
               "name": "Novo Mesto",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Practical Joke",
+              "dam": "Durga Devi (IRE)",
+              "damsire": "Galileo (IRE)",
+              "breeder": "Mt. Brilliant Farm & Ranch, LLC",
+              "bred": "Kentucky",
+              "foaled": "2024-04-03",
               "jockey": "Francisco Arrieta",
               "finish": 2
             },
@@ -704,6 +749,15 @@
             {
               "program": 1,
               "name": "Special Butterfly",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Chestnut",
+              "sire": "Flightline",
+              "dam": "Special Me",
+              "damsire": "Unbridled's Song",
+              "breeder": "Machmer Hall, Carrie Brogden & Craig Brogden",
+              "bred": "Kentucky",
+              "foaled": "2024-04-07",
               "finish": 6
             },
             {
@@ -755,6 +809,15 @@
             {
               "program": 4,
               "name": "Karajan",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Hard Spun",
+              "dam": "Chosen Road",
+              "damsire": "Quality Road",
+              "breeder": "Delia Nash",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Dale L. Romans",
               "jockey": "Flavien Prat",
               "finish": 1
@@ -768,6 +831,15 @@
             {
               "program": 5,
               "name": "Pirate Ship",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Dark Bay or Brown",
+              "sire": "Midshipman",
+              "dam": "La Perla Nera",
+              "damsire": "More Than Ready",
+              "breeder": "Castleton Lyons & Kilboy Estate",
+              "bred": "USA",
+              "foaled": "2024",
               "jockey": "Luis Saez",
               "finish": 3
             },
@@ -819,6 +891,15 @@
             {
               "program": 4,
               "name": "Voli Te",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Chestnut",
+              "sire": "Volatile",
+              "dam": "Absolute Love",
+              "damsire": "Graydar",
+              "breeder": "FAS Racing",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Joe Sharp",
               "jockey": "Jose L. Ortiz",
               "finish": 1
@@ -899,6 +980,15 @@
             {
               "program": 11,
               "name": "Bardstown",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Tiz The Law",
+              "dam": "Coed",
+              "damsire": "American Pharoah",
+              "breeder": "PTK, LLC",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Riley Mott",
               "jockey": "Jaime A. Torres",
               "finish": 1
@@ -943,6 +1033,15 @@
             {
               "program": 9,
               "name": "Mined That Gold",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Chestnut",
+              "sire": "Mineshaft (NZ)",
+              "dam": "Bold Intent",
+              "damsire": "Scat Daddy",
+              "breeder": "Mario Villarreal",
+              "bred": "USA",
+              "foaled": "2024",
               "finish": 9
             },
             {
@@ -983,6 +1082,15 @@
             {
               "program": 3,
               "name": "Lord Mischief",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Into Mischief",
+              "dam": "Lady Kate",
+              "damsire": "Bernardini",
+              "breeder": "Stonestreet Thorougbred Holdings LLC",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Brad H. Cox",
               "jockey": "Luis Saez",
               "finish": 1
@@ -990,6 +1098,15 @@
             {
               "program": 7,
               "name": "C R Sultan",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Maximus Mischief",
+              "dam": "Bagatelle Park (CAN)",
+              "damsire": "Speightstown",
+              "breeder": "Maple Lane Farm",
+              "bred": "USA",
+              "foaled": "2024",
               "jockey": "Joseph M. Romero",
               "finish": 2
             },
@@ -1032,6 +1149,15 @@
             {
               "program": 1,
               "name": "Colortime",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Dark Bay or Brown",
+              "sire": "Not This Time",
+              "dam": "Definitive",
+              "damsire": "Tapit",
+              "breeder": "Summer Wind Equine LLC",
+              "bred": "USA",
+              "foaled": "2024",
               "finish": 10
             }
           ],
@@ -1070,6 +1196,15 @@
             {
               "program": 3,
               "name": "Jasmine Absolute",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Dark Bay or Brown",
+              "sire": "Girvin",
+              "dam": "Stormandaprayer",
+              "damsire": "Songandaprayer",
+              "breeder": "Mulholland Springs LLC",
+              "bred": "USA",
+              "foaled": "2024",
               "jockey": "Junior Alvarado",
               "finish": 3
             },
@@ -1142,6 +1277,15 @@
             {
               "program": 8,
               "name": "Medinah",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Bay",
+              "sire": "Into Mischief",
+              "dam": "Compelled",
+              "damsire": "War Front",
+              "breeder": "Glen Hill Farm",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Mark E. Casse",
               "jockey": "Jose L. Ortiz",
               "finish": 1
@@ -1212,6 +1356,15 @@
             {
               "program": 2,
               "name": "Wharfie",
+              "age": 2,
+              "sex": "Filly",
+              "colour": "Dark Bay or Brown",
+              "sire": "Essential Quality",
+              "dam": "Waterside",
+              "damsire": "Medaglia D'Oro",
+              "breeder": "Godolphin",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "William I. Mott",
               "jockey": "Junior Alvarado",
               "finish": 1
@@ -1271,6 +1424,15 @@
             {
               "program": 6,
               "name": "Jas",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Chestnut",
+              "sire": "Justify",
+              "dam": "Flag Day",
+              "damsire": "Giants Causeway",
+              "breeder": "Earle I. Mack LLC",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Steven M. Asmussen",
               "jockey": "Keith J. Asmussen",
               "finish": 1
@@ -1330,6 +1492,15 @@
             {
               "program": 5,
               "name": "Fools Rush In",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Bay",
+              "sire": "Into Mischief",
+              "dam": "Fool's Paradise",
+              "damsire": "Pioneerof The Nile",
+              "breeder": "Andrew N. Warren",
+              "bred": "USA",
+              "foaled": "2024",
               "trainer": "Brad H. Cox",
               "jockey": "Flavien Prat",
               "finish": 1
@@ -1343,6 +1514,15 @@
             {
               "program": 1,
               "name": "Fullback",
+              "age": 2,
+              "sex": "Colt",
+              "colour": "Chestnut",
+              "sire": "Justify",
+              "dam": "Flying Spur",
+              "damsire": "Giants Causeway",
+              "breeder": "Mike G. Rutherford",
+              "bred": "USA",
+              "foaled": "2024",
               "jockey": "Tyler Gaffalione",
               "finish": 3
             },

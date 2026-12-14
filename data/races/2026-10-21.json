@@ -70,6 +70,15 @@
             {
               "program": 2,
               "name": "Pens Street",
+              "age": 8,
+              "sex": "Mare",
+              "colour": "Dark Bay or Brown",
+              "sire": "Street Sense",
+              "dam": "Scooter Bird",
+              "damsire": "War Pass",
+              "breeder": "Stonehaven Steadings",
+              "bred": "USA",
+              "foaled": "2018",
               "trainer": "Kinnon LaRose",
               "jockey": "Ricardo Santana, Jr.",
               "finish": 1

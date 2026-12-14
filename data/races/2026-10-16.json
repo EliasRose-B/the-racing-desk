@@ -487,6 +487,15 @@
             {
               "program": 9,
               "name": "Heart Headed",
+              "age": 5,
+              "sex": "Horse",
+              "colour": "Dark Bay or Brown",
+              "sire": "Oscar Performance",
+              "dam": "La Malaguena",
+              "damsire": "English Channel",
+              "breeder": "Alan Tennenbaum",
+              "bred": "USA",
+              "foaled": "2021",
               "finish": 6
             },
             {

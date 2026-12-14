@@ -182,7 +182,14 @@ def racecard_for_ami(card, race_number=None):
                 if h.get(key) not in (None, ""):
                     parts.append(f"{label} {h[key]}")
             if h.get("sire") or h.get("dam"):
-                parts.append(f"by {h.get('sire', '?')} out of {h.get('dam', '?')}")
+                pedigree = f"by {h.get('sire', '?')} out of {h.get('dam', '?')}"
+                if h.get("damsire"):
+                    pedigree += f" (by {h['damsire']})"
+                parts.append(pedigree)
+            for label, key in [("colour", "colour"), ("bred in", "bred"), ("foaled", "foaled"),
+                               ("breeder", "breeder")]:
+                if h.get(key):
+                    parts.append(f"{label} {h[key]}")
             if h.get("note"):
                 parts.append(f"note: {h['note']}")
             lines.append("  - " + "; ".join(str(p) for p in parts))
@@ -199,7 +206,8 @@ ODDS_PATTERN = re.compile(r"^\d+(\.\d+)?(\s*[-/]\s*\d+(\.\d+)?)?$")   # 5-2, 5/2
 RACE_REQUIRED = ["number", "name", "post_time", "distance", "surface", "class", "purse", "runners"]
 RUNNER_REQUIRED = ["program", "name"]
 # morning_line is optional: some sources (e.g. At The Races) only give final odds
-RUNNER_KNOWN = RUNNER_REQUIRED + ["morning_line", "age", "sex", "colour", "sire", "dam", "trainer", "jockey",
+RUNNER_KNOWN = RUNNER_REQUIRED + ["morning_line", "age", "sex", "colour", "sire", "dam", "damsire",
+                                  "breeder", "bred", "foaled", "trainer", "jockey",
                                   "form", "live_odds", "finish", "scratched", "note"]
 
 

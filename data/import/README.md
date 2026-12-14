@@ -95,7 +95,7 @@ so make lasting changes there:
 | Source | What it holds |
 |---|---|
 | `sources/at_the_races/races.csv`, `runners.csv` | Every race and horse from At The Races (base layer) |
-| `sources/race_cards.xlsx` | Your race card workbook (sheet "Race Cards"), Equibase charts. |
+| `sources/race_cards.xlsx` | Your race card workbook (sheet "Race Cards"), Equibase charts. Optional sheet "Pedigrees" (one row per horse: Foaled, Bred, Sex, Color, Sire, Dam, Damsire, Breeder) fills in every race that horse ran in. |
 
 **Rule:** a race that is in the race cards is built from the race cards alone; the only thing
 kept from At The Races is each horse's odds (final odds and favourite tag). Races not in the
