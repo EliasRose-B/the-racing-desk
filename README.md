@@ -6,7 +6,8 @@ The Racing Desk brings racecards, horse profiles, pedigrees, odds and results fo
 thoroughbred racing into one place, and lets you talk them through with Ami, an assistant
 powered by Anthropic's Claude. It was built as a solo capstone project.
 
-> **Live demo:** _add your Render URL here_ (sign-up needs an invite code: ask me for one)
+> **Try it:** the app runs locally: see [Running it locally](#running-it-locally). It's also
+> ready to deploy on Render (see [Deploying](#deploying)).
 
 ---
 
